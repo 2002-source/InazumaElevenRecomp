@@ -46,22 +46,28 @@ def manifest(moddir, name):
     require(bool(ID.fullmatch(name)), 'ID invalida: '+name)
     directory(moddir); p=moddir/name; directory(p)
     require(p.resolve().parent==moddir.resolve(),'Ruta de mod insegura')
-    raw=regular(p/'manifest.json'); require(len(raw)<=1024**2,'Manifest demasiado grande')
+    mf=next((f for f in ('manifest.json','mod.json') if (p/f).exists()),None)
+    if mf is None and (p/'mod.ini').exists():
+        import mods_ini  # NTR format (mod.ini + files/), adapted to the same operations
+        return mods_ini.manifest(p,name)
+    require(mf is not None,'Falta manifest.json, mod.json o mod.ini: '+name)
+    raw=regular(p/mf); require(len(raw)<=1024**2,'Manifest demasiado grande')
     d=json.loads(raw.decode('utf-8-sig'),object_pairs_hook=unique)
-    require(isinstance(d,dict) and {'version','id','type','languages','operations'} <= set(d) <= {'version','id','type','languages','operations','requires','conflicts'} and type(d['version']) is int and d['version'] in (1,2) and d['id']==name and d['type']=='data','Manifest incompatible: '+name)
-    for field in ('requires','conflicts'):
+    require(isinstance(d,dict) and {'version','id','type','languages','operations'} <= set(d) <= {'version','id','type','languages','operations','requires','conflicts','load_after','name','author','description','mod_version','license','game'} and type(d['version']) is int and d['version'] in (1,2,3) and d['id']==name and d['type']=='data','Manifest incompatible: '+name)
+    require(d.get('game','IE1_EUR')=='IE1_EUR','Mod para otro juego: '+name)
+    for field in ('requires','conflicts','load_after'):
         v=d.get(field,[])
         require(isinstance(v,list) and all(isinstance(x,str) and re.fullmatch(r'[a-z0-9_]{1,52}',x) and x!=name for x in v) and len(set(v))==len(v),'Dependencias invalidas: '+name)
     require(not set(d.get('requires',[])) & set(d.get('conflicts',[])),'Dependencia contradictoria')
     langs=d['languages']; ops=d['operations']
     require(isinstance(langs,list) and bool(langs) and all(isinstance(x,str) and x in LANGS for x in langs) and len(set(langs))==len(langs),'Idiomas invalidos')
     require(isinstance(ops,list) and 0<len(ops)<=10000,'Operaciones invalidas')
-    require(b'\x00' not in regular(p/'mod.txt'),'mod.txt invalido')
+    if (p/'mod.txt').exists(): require(b'\x00' not in regular(p/'mod.txt'),'mod.txt invalido')
     # Reject arbitrary payload files, reparse points and code, even if unused.
     for q in p.iterdir():
         if q.name=='payload': directory(q)
         else:
-            require(q.name in {'manifest.json','mod.txt','imagen.bmp','README.txt'},'Archivo no permitido: '+str(q)); regular(q)
+            require(q.name in {'manifest.json','mod.json','mod.txt','imagen.bmp','README.txt','README.md'},'Archivo no permitido: '+str(q)); regular(q)
     if (p/'payload').exists():
         for q in (p/'payload').rglob('*'):
             if q.is_dir(): directory(q)
@@ -109,7 +115,7 @@ def selected_external(root, selected, lang):
         visiting.add(name); d=byname[name]
         require(set(d.get('requires',[]))<=active,'Dependencia ausente: '+name+' -> '+str(sorted(set(d.get('requires',[]))-active)))
         require(not set(d.get('conflicts',[])) & active,'Mods incompatibles: '+name)
-        for req in d.get('requires',[]):
+        for req in d.get('requires',[])+d.get('load_after',[]):
             if req in byname:visit(req)
         visiting.remove(name);done.add(name);ordered.append((name,d))
     for name,_ in result:visit(name)
@@ -172,6 +178,7 @@ def apply(root, selected, lang, original, patches, log=print):
         require(data is not None,'Recurso inexistente: '+path)
         return bytes(data)
     def payload(p,op,name):
+        if '_data' in op: return op['_data']
         q=p/op['payload']; require(q.resolve().is_relative_to(p.resolve()),'Payload fuera del mod')
         for parent in q.parents:
             if parent==p:break
@@ -180,7 +187,10 @@ def apply(root, selected, lang, original, patches, log=print):
         return v
     for name,d in mods:
         p=root/'ajustes'/'mods'/name
-        for op in d['operations']:
+        ops=d['operations']
+        if d.get('_ini'):
+            import mods_ini; ops=mods_ini.expand(p,d,name,original)
+        for op in ops:
             if op['lang'] not in ('all',lang): continue
             path=op['path']; kind=op['op']
             if kind=='bytes':

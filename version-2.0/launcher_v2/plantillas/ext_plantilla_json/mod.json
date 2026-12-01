@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "id": "ext_plantilla_json",
+  "type": "data",
+  "game": "IE1_EUR",
+  "name": "Plantilla JSON",
+  "author": "Tu nombre",
+  "mod_version": "1.0",
+  "description": "PLANTILLA: no instalar tal cual; los bytes deben ser los reales de la edicion.",
+  "languages": ["es"],
+  "requires": [],
+  "conflicts": [],
+  "load_after": [],
+  "operations": [
+    {"op": "bytes", "path": "data_iz/logic/en/command.dat", "lang": "es", "offset": 16, "before": "01", "after": "02"}
+  ]
+}

@@ -1656,10 +1656,12 @@ private:
             if(m.carpeta.size()>=5 && m.carpeta.size()<=52 && m.carpeta.compare(0,4,"ext_")==0 &&
                std::all_of(m.carpeta.begin()+4,m.carpeta.end(),[](char c){return (c>='a'&&c<='z')||(c>='0'&&c<='9')||c=='_';})){
                 std::error_code e21;
-                auto st21=fs::symlink_status(e.path()/"manifest.json",e21);
-                if(!e21 && fs::is_regular_file(st21)){
-                    auto mt21=fs::symlink_status(e.path()/"mod.txt",e21);
-                    if(!e21 && fs::is_regular_file(mt21))m.compatible_l10=true;
+                // Universal: manifest.json / mod.json (JSON) or mod.ini + files/ (NTR). mod.txt is optional;
+                // the Python loader does the authoritative validation.
+                for(const char* f21 : {"manifest.json","mod.json","mod.ini"}){
+                    std::error_code e22;
+                    auto st21=fs::symlink_status(e.path()/f21,e22);
+                    if(!e22 && fs::is_regular_file(st21)){m.compatible_l10=true;break;}
                 }
             }
             const auto info = leer_cfg(e.path() / "mod.txt");
