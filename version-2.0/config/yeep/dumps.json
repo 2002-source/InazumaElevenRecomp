@@ -1,0 +1,15 @@
+{
+  "game_code": "YEEP",
+  "maker_code": "01",
+  "canonical": "retail",
+  "dumps": [
+    {
+      "variant": "retail",
+      "region": "Europe",
+      "name": "Inazuma Eleven (Europe) (En,Fr,De,Es,It).nds",
+      "size": 268435456,
+      "sha1": "d55169c0b93d26b4037379d3b81a61b5404945e5",
+      "notes": "ROM EU de referencia (YEEP). Base del recompilador IE1-NTR."
+    }
+  ]
+}

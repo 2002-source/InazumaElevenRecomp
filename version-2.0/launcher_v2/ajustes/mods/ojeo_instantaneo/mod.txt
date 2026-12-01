@@ -1,0 +1,15 @@
+nombre=Ojeo instantáneo
+nombre_en=Instant scouting
+descripcion=Las búsquedas de Celia y Nelly quedan listas al momento, como en Inazuma Eleven 2: sin escenas, espera ni llamada; vuelve a hablarles y te enseñan los candidatos. Si ya tenías una búsqueda en marcha, la llamada llega al instante. Los candidatos y los fichajes son los del juego.
+descripcion_en=Celia's and Nelly's searches are ready instantly, as in Inazuma Eleven 2: no cutscenes, wait or phone call; talk to them again to see the candidates. If a search was already under way, the call arrives right away. Candidates and recruitments are the game's own.
+desbloqueo=Siempre activo: se nota al encargar una búsqueda a Celia o a Nelly.
+desbloqueo_en=Always on: you notice it when you ask Celia or Nelly to search.
+nombre_fr=Recrutement instantané
+descripcion_fr=Les recherches de Celia et de Nelly sont prêtes tout de suite, comme dans Inazuma Eleven 2 : sans scène, attente ni appel ; reparle-leur pour voir les candidats. Si une recherche était déjà en cours, l'appel arrive immédiatement. Les candidats et les recrutements sont ceux du jeu.
+desbloqueo_fr=Toujours actif : tu le remarques en demandant une recherche à Celia ou à Nelly.
+nombre_de=Sofortige Spielersuche
+descripcion_de=Die Suchen von Celia und Nelly sind sofort fertig, wie in Inazuma Eleven 2: ohne Zwischensequenz, Wartezeit oder Anruf; sprich sie noch einmal an, um die Kandidaten zu sehen. Lief schon eine Suche, kommt der Anruf sofort. Kandidaten und Anwerbungen sind die des Spiels.
+desbloqueo_de=Immer aktiv: Du merkst es, wenn du Celia oder Nelly um eine Suche bittest.
+nombre_it=Osservazione istantanea
+descripcion_it=Le ricerche di Celia e Nelly sono pronte subito, come in Inazuma Eleven 2: senza scene, attese né chiamate; parla di nuovo con loro per vedere i candidati. Se una ricerca era già in corso, la chiamata arriva subito. Candidati e reclutamenti sono quelli del gioco.
+desbloqueo_it=Sempre attivo: lo noti quando chiedi una ricerca a Celia o a Nelly.

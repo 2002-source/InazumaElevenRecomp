@@ -1,0 +1,15 @@
+nombre=Filtros de supertécnicas
+nombre_en=Special move filters
+descripcion=Añade el botón X "Filtros" a la lista de cuadernos de supertécnicas (Inventario > Supertécnicas > Aprender): filtra por tipo (tiro, regate, defensa, atajo, talento) y afinidad, y ordena por PT (de más a menos o al revés) o por nombre (A-Z o Z-A). También se abre tocando el botón.
+descripcion_en=Adds an X "Filters" button to the special move manuals list (Inventory > Special moves > Learn): filter by type (shoot, dribble, block, catch, skill) and element, and sort by TP (either way) or by name (A-Z or Z-A). It also opens by tapping the button.
+desbloqueo=Siempre activo.
+desbloqueo_en=Always on.
+nombre_fr=Filtres des techniques
+descripcion_fr=Ajoute le bouton X "Filtres" à la liste des carnets de techniques (Inventaire > Techniques > Apprendre) : filtre par type (tir, dribble, défense, arrêt, talent) et par élément, et trie par PT (dans les deux sens) ou par nom (A-Z ou Z-A). Il s'ouvre aussi en touchant le bouton.
+desbloqueo_fr=Toujours actif.
+nombre_de=Filter für Spezialtechniken
+descripcion_de=Fügt der Liste der Technik-Notizbücher (Inventar > Techniken > Lernen) die X-Taste "Filter" hinzu: filtert nach Typ (Schuss, Dribbling, Abwehr, Parade, Talent) und Element und sortiert nach TP (in beide Richtungen) oder nach Name (A-Z oder Z-A). Öffnet sich auch durch Antippen der Taste.
+desbloqueo_de=Immer aktiv.
+nombre_it=Filtri delle tecniche
+descripcion_it=Aggiunge il pulsante X "Filtri" all'elenco dei quaderni delle tecniche (Inventario > Tecniche > Impara): filtra per tipo (tiro, dribbling, difesa, parata, abilità) ed elemento, e ordina per PT (in entrambi i sensi) o per nome (A-Z o Z-A). Si apre anche toccando il pulsante.
+desbloqueo_it=Sempre attivo.

@@ -1,0 +1,8 @@
+# Pasion y Amistad al maximo (999.999) y siempre llenas mientras el mod este activo.
+# Al desactivarlo se queda la cantidad que tengas (va guardada en la partida).
+# Direcciones de la version europea en ingles (la base del port).
+[Pasion al maximo]
+020CABA0 000F423F
+[Amistad al maximo]
+020CABA4 000F423F
+

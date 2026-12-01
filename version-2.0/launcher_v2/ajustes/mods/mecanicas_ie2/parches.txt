@@ -1,0 +1,317 @@
+# Niveles de supertecnicas (categorias y umbrales del Inazuma Eleven 2)
+# <ruta> <desplazamiento> <bytes>
+/data_iz/logic/en/command.dat 0x00B1C 65   # Clone Faker
+/data_iz/logic/en/command.dat 0x00B38 66   # Flurry Dash
+/data_iz/logic/en/command.dat 0x00B54 65   # Whirlwind Twister
+/data_iz/logic/en/command.dat 0x00B70 65   # Illusion Ball
+/data_iz/logic/en/command.dat 0x00B8C 66   # Dash Accelerator
+/data_iz/logic/en/command.dat 0x00BA8 67   # Rolling Hell
+/data_iz/logic/en/command.dat 0x00BC4 65   # Heat Tackle
+/data_iz/logic/en/command.dat 0x00BE0 65   # Zigzag Spark
+/data_iz/logic/en/command.dat 0x00BFC 66   # Rodeo Clown
+/data_iz/logic/en/command.dat 0x00C18 66   # Black Magic
+/data_iz/logic/en/command.dat 0x00C34 65   # Super Armadillo
+/data_iz/logic/en/command.dat 0x00C50 65   # Poison Fog
+/data_iz/logic/en/command.dat 0x00C6C 65   # Attack Scan
+/data_iz/logic/en/command.dat 0x00C88 67   # Bewildered
+/data_iz/logic/en/command.dat 0x00CA4 67   # Boost Glider
+/data_iz/logic/en/command.dat 0x00CC0 65   # Afterimage
+/data_iz/logic/en/command.dat 0x00CDC 65   # Mole Fake
+/data_iz/logic/en/command.dat 0x00CF8 65   # Whirlwind Cut
+/data_iz/logic/en/command.dat 0x00D14 66   # Monkey Turn
+/data_iz/logic/en/command.dat 0x00D30 67   # The Wall
+/data_iz/logic/en/command.dat 0x00D68 66   # Killer Slide
+/data_iz/logic/en/command.dat 0x00D84 66   # Coil Turn
+/data_iz/logic/en/command.dat 0x00DA0 65   # Earthquake
+/data_iz/logic/en/command.dat 0x00DBC 66   # Quick Draw
+/data_iz/logic/en/command.dat 0x00DD8 65   # Spider Web
+/data_iz/logic/en/command.dat 0x00DF4 65   # Cyclone
+/data_iz/logic/en/command.dat 0x00E10 65   # Fake Ball
+/data_iz/logic/en/command.dat 0x00E2C 65   # Shadow Stitch
+/data_iz/logic/en/command.dat 0x00E48 67   # Sumo Stomp
+/data_iz/logic/en/command.dat 0x00E64 65   # Horn Train
+/data_iz/logic/en/command.dat 0x00E80 67   # Hurricane Arrows
+/data_iz/logic/en/command.dat 0x00E9C 67   # Spinning Cut
+/data_iz/logic/en/command.dat 0x00EB8 65   # Defence Scan
+/data_iz/logic/en/command.dat 0x00ED4 65   # Ghost Pull
+/data_iz/logic/en/command.dat 0x00EF0 65   # Doppelganger
+/data_iz/logic/en/command.dat 0x00F0C 67   # Bamboo Pattern
+/data_iz/logic/en/command.dat 0x00F28 66   # Harvest
+/data_iz/logic/en/command.dat 0x00F44 65   # Divine Stamp
+/data_iz/logic/en/command.dat 0x00F60 66   # Inazuma Drop
+/data_iz/logic/en/command.dat 0x00F7C 66   # Dragon Crash
+/data_iz/logic/en/command.dat 0x00F98 67   # Twin Boost
+/data_iz/logic/en/command.dat 0x00FB4 66   # Fire Tornado
+/data_iz/logic/en/command.dat 0x00FD0 65   # Wrath Shot
+/data_iz/logic/en/command.dat 0x00FEC 65   # Inazuma-1
+/data_iz/logic/en/command.dat 0x01008 65   # Grenade Shot
+/data_iz/logic/en/command.dat 0x01024 66   # Death Zone
+/data_iz/logic/en/command.dat 0x01040 65   # Phantom Shot
+/data_iz/logic/en/command.dat 0x0105C 65   # Hawk Shot
+/data_iz/logic/en/command.dat 0x01078 65   # Meteor Attack
+/data_iz/logic/en/command.dat 0x01094 66   # Snake Shot
+/data_iz/logic/en/command.dat 0x010B0 65   # Spinning Shot
+/data_iz/logic/en/command.dat 0x010CC 67   # Comet Shot
+/data_iz/logic/en/command.dat 0x010E8 66   # Rolling Kick
+/data_iz/logic/en/command.dat 0x01104 65   # Clone Shot
+/data_iz/logic/en/command.dat 0x01120 65   # Dynamite Shot
+/data_iz/logic/en/command.dat 0x0113C 67   # Patriot Shot
+/data_iz/logic/en/command.dat 0x01158 65   # Spiral Shot
+/data_iz/logic/en/command.dat 0x01174 65   # Freeze Shot
+/data_iz/logic/en/command.dat 0x011AC 66   # Tornado Catch
+/data_iz/logic/en/command.dat 0x011C8 67   # God Hand
+/data_iz/logic/en/command.dat 0x011E4 66   # Power Shield
+/data_iz/logic/en/command.dat 0x01200 66   # Fireball Knuckle
+/data_iz/logic/en/command.dat 0x0121C 66   # Shot Pocket
+/data_iz/logic/en/command.dat 0x01238 65   # Warp Space
+/data_iz/logic/en/command.dat 0x01254 65   # Counter Strike
+/data_iz/logic/en/command.dat 0x01270 67   # Sliding Goal
+/data_iz/logic/en/command.dat 0x0128C 66   # Triple Defence
+/data_iz/logic/en/command.dat 0x012A8 65   # Pressure Punch
+/data_iz/logic/en/command.dat 0x012C4 65   # Toughness Block
+/data_iz/logic/en/command.dat 0x012E0 65   # Full Power Shield
+/data_iz/logic/en/command.dat 0x012FC 65   # Wood Chopper
+/data_iz/logic/en/command.dat 0x01318 65   # Whirlwind
+/data_iz/logic/en/command.dat 0x01334 65   # Rocket Kobushi
+/data_iz/logic/en/command.dat 0x01350 65   # Wild Claw
+/data_iz/logic/en/command.dat 0x0136C 67   # Gigant Wall
+/data_iz/logic/en/command.dat 0x01388 65   # Mistral
+/data_iz/logic/en/command.dat 0x013A4 67   # Killer Blade
+/data_iz/logic/en/command.dat 0x013C0 65   # Tsunami Wall
+/data_iz/logic/en/command.dat 0x013DC 65   # Blazing Knuckle
+/data_iz/logic/en/command.dat 0x013F8 66   # Majin The Hand
+/data_iz/logic/en/command.dat 0x01414 01   # Infinite Wall
+/data_iz/logic/en/command.dat 0x01468 66   # }WEUEnh
+/data_iz/logic/en/command.dat 0x01484 67   # Sbhnh
+/data_iz/logic/en/command.dat 0x014D8 65   # Cross Drive
+/data_iz/logic/en/command.dat 0x014F4 65   # Teleport Shot
+/data_iz/logic/en/command.dat 0x01510 65   # Psycho Shot
+/data_iz/logic/en/command.dat 0x0152C 65   # Condor Dive
+/data_iz/logic/en/command.dat 0x01548 66   # Run Ball Run
+/data_iz/logic/en/command.dat 0x01564 66   # Triangle Z
+/data_iz/logic/en/command.dat 0x01580 67   # Utter Gutsiness Bat
+/data_iz/logic/en/command.dat 0x0159C 65   # Reflect Buster
+/data_iz/logic/en/command.dat 0x015B8 65   # Kung Fu Header
+/data_iz/logic/en/command.dat 0x015D4 65   # Shine Drive
+/data_iz/logic/en/command.dat 0x015F0 67   # Divine Arrows
+/data_iz/logic/en/command.dat 0x0160C 65   # Back Tornado
+/data_iz/logic/en/command.dat 0x01628 65   # Tarzan Kick
+/data_iz/logic/en/command.dat 0x01644 65   # God Knows
+/data_iz/logic/en/command.dat 0x01660 66   # Dragon Tornado
+/data_iz/logic/en/command.dat 0x0167C 65   # Dirt Ball
+/data_iz/logic/en/command.dat 0x01698 65   # Fire Rooster
+/data_iz/logic/en/command.dat 0x016B4 66   # Inazuma Break
+/data_iz/logic/en/command.dat 0x016D0 67   # The Galaxy
+/data_iz/logic/en/command.dat 0x016EC 66   # Emperor Penguin No.2
+/data_iz/logic/en/command.dat 0x01708 65   # Heaven's Time
+/data_iz/logic/en/command.dat 0x01724 67   # Breakthrough
+/data_iz/logic/en/command.dat 0x01740 65   # Dash Storm
+/data_iz/logic/en/command.dat 0x0175C 65   # Moonsault
+/data_iz/logic/en/command.dat 0x01778 66   # Magic
+/data_iz/logic/en/command.dat 0x01794 67   # The Phoenix
+/data_iz/logic/en/command.dat 0x017B0 66   # Baby Dragon
+/data_iz/logic/en/command.dat 0x017CC 65   # Dark Tornado
+/data_iz/logic/en/command.dat 0x017E8 65   # Inazuma Drop
+/data_iz/logic/en/command.dat 0x01804 65   # Inazuma Break
+/data_iz/logic/en/command.dat 0x01938 65   # Mega Quake
+/data_iz/logic/en/command.dat 0x01954 65   # Blade Attack
+/data_iz/logic/en/command.dat 0x01970 67   # About Face
+/data_iz/logic/en/command.dat 0x01C9C 65   # Eternal Blizzard
+/data_iz/logic/en/command.dat 0x01CB8 01   # Fireball Storm
+/data_iz/logic/en/command.dat 0x01CD4 66   # Tsunami Boost
+/data_iz/logic/en/command.dat 0x01CF0 02   # Death Zone 2
+/data_iz/logic/en/command.dat 0x01D0C 02   # The Earth
+/data_iz/logic/en/command.dat 0x01D28 65   # Rainbow Arc
+/data_iz/logic/en/command.dat 0x01D44 65   # Astro Break
+/data_iz/logic/en/command.dat 0x01D60 67   # Acrobat Bomber
+/data_iz/logic/en/command.dat 0x01D7C 65   # Kung Fu Fighting
+/data_iz/logic/en/command.dat 0x01D98 65   # Double Grenade
+/data_iz/logic/en/command.dat 0x01DB4 65   # Gyro Head
+/data_iz/logic/en/command.dat 0x01DD0 66   # Revolution V
+/data_iz/logic/en/command.dat 0x01DEC 67   # Heel Kick
+/data_iz/logic/en/command.dat 0x01E08 65   # Dragon Cannon
+/data_iz/logic/en/command.dat 0x01E24 65   # Dual Strike
+/data_iz/logic/en/command.dat 0x01E40 01   # Legendary Wolf
+/data_iz/logic/en/command.dat 0x01E5C 03   # Emperor Penguin No.1
+/data_iz/logic/en/command.dat 0x01E78 66   # Bed Of Roses
+/data_iz/logic/en/command.dat 0x01E94 66   # Utter Gutsiness Club
+/data_iz/logic/en/command.dat 0x01EB0 66   # Double Wrath Shot
+/data_iz/logic/en/command.dat 0x01ECC 67   # Land Dragon
+/data_iz/logic/en/command.dat 0x01EE8 65   # Tri-Pegasus
+/data_iz/logic/en/command.dat 0x01F04 66   # Inazuma-1 Drop
+/data_iz/logic/en/command.dat 0x01F20 67   # Ganymede Ray
+/data_iz/logic/en/command.dat 0x01F3C 65   # Leaping Thunder
+/data_iz/logic/en/command.dat 0x01F58 67   # Eagle Buster
+/data_iz/logic/en/command.dat 0x01F74 67   # Butterfly Trance
+/data_iz/logic/en/command.dat 0x01F90 67   # Cosmic Blast
+/data_iz/logic/en/command.dat 0x01FAC 66   # Gaia Break
+/data_iz/logic/en/command.dat 0x01FC8 67   # Spectacle Crash
+/data_iz/logic/en/command.dat 0x01FE4 65   # Twin Boost F
+/data_iz/logic/en/command.dat 0x02000 65   # Double Tornado
+/data_iz/logic/en/command.dat 0x0201C 65   # Security Shot
+/data_iz/logic/en/command.dat 0x02038 66   # Supernova
+/data_iz/logic/en/command.dat 0x02054 66   # Space Penguin
+/data_iz/logic/en/command.dat 0x02070 66   # Wyvern Crash
+/data_iz/logic/en/command.dat 0x0208C 67   # Wyvern Blizzard
+/data_iz/logic/en/command.dat 0x020A8 65   # Cross Fire
+/data_iz/logic/en/command.dat 0x020C4 66   # Dark Phoenix
+/data_iz/logic/en/command.dat 0x020E0 66   # Triple Boost
+/data_iz/logic/en/command.dat 0x020FC 65   # Neo Galaxy
+/data_iz/logic/en/command.dat 0x02118 65   # Assault Shot
+/data_iz/logic/en/command.dat 0x02134 01   # God Break
+/data_iz/logic/en/command.dat 0x02150 02   # Megaton Head
+/data_iz/logic/en/command.dat 0x0216C 67   # Steeple Shot
+/data_iz/logic/en/command.dat 0x02188 65   # Meteor Blade
+/data_iz/logic/en/command.dat 0x021A4 65   # Gungnir
+/data_iz/logic/en/command.dat 0x021C0 66   # Atomic Flare
+/data_iz/logic/en/command.dat 0x021DC 66   # Northern Impact
+/data_iz/logic/en/command.dat 0x021F8 65   # Fire Blizzard
+/data_iz/logic/en/command.dat 0x02214 65   # Cross Fire
+/data_iz/logic/en/command.dat 0x02230 65   # Fire Blizzard
+/data_iz/logic/en/command.dat 0x0232C 66   # Deceptor Dribble
+/data_iz/logic/en/command.dat 0x02348 65   # Invisible Fake
+/data_iz/logic/en/command.dat 0x02364 66   # Gale Dash
+/data_iz/logic/en/command.dat 0x02380 65   # Three-Legged Rush
+/data_iz/logic/en/command.dat 0x0239C 65   # Aurora Dribble
+/data_iz/logic/en/command.dat 0x023B8 65   # Double Touch
+/data_iz/logic/en/command.dat 0x023D4 65   # Dual Pass
+/data_iz/logic/en/command.dat 0x023F0 65   # Bubble Gum
+/data_iz/logic/en/command.dat 0x0240C 67   # Prima Donna
+/data_iz/logic/en/command.dat 0x02428 65   # Armadillo Circus
+/data_iz/logic/en/command.dat 0x02444 67   # Breakthrough 2
+/data_iz/logic/en/command.dat 0x02460 66   # Triple Dash
+/data_iz/logic/en/command.dat 0x0247C 65   # Lightning Sprint
+/data_iz/logic/en/command.dat 0x02498 66   # Aikido
+/data_iz/logic/en/command.dat 0x024B4 65   # Mole Shuffle
+/data_iz/logic/en/command.dat 0x024D0 65   # Dark Whirlwind
+/data_iz/logic/en/command.dat 0x024EC 65   # Warp Drive
+/data_iz/logic/en/command.dat 0x02508 65   # Meteor Shower
+/data_iz/logic/en/command.dat 0x02524 67   # Southern Cross
+/data_iz/logic/en/command.dat 0x02540 65   # Ribbon Shower
+/data_iz/logic/en/command.dat 0x0255C 67   # Big Fan
+/data_iz/logic/en/command.dat 0x02578 65   # Flame Veil
+/data_iz/logic/en/command.dat 0x02594 65   # Water Veil
+/data_iz/logic/en/command.dat 0x0278C 65   # Shooting Star
+/data_iz/logic/en/command.dat 0x027A8 66   # Land Of Ice
+/data_iz/logic/en/command.dat 0x027C4 65   # Clone Defence
+/data_iz/logic/en/command.dat 0x027E0 65   # Circus Block
+/data_iz/logic/en/command.dat 0x027FC 65   # Heavy Mettle
+/data_iz/logic/en/command.dat 0x02818 66   # The Tower
+/data_iz/logic/en/command.dat 0x02834 65   # Photon Crash
+/data_iz/logic/en/command.dat 0x02850 65   # Gravitation
+/data_iz/logic/en/command.dat 0x0286C 65   # Dual Storm
+/data_iz/logic/en/command.dat 0x02888 66   # Supreme Spin
+/data_iz/logic/en/command.dat 0x028A4 65   # Fake Bomber
+/data_iz/logic/en/command.dat 0x028C0 65   # Volcano Cut
+/data_iz/logic/en/command.dat 0x028DC 66   # Super Sumo Stomp
+/data_iz/logic/en/command.dat 0x028F8 65   # Planet Shield
+/data_iz/logic/en/command.dat 0x02914 66   # Sigma Zone
+/data_iz/logic/en/command.dat 0x02930 65   # Double Cyclone
+/data_iz/logic/en/command.dat 0x0294C 67   # No Escape
+/data_iz/logic/en/command.dat 0x02968 66   # Flame Dance
+/data_iz/logic/en/command.dat 0x02984 65   # Asteroid Belt
+/data_iz/logic/en/command.dat 0x029A0 65   # Body Shield
+/data_iz/logic/en/command.dat 0x029BC 65   # Perimeter Zone
+/data_iz/logic/en/command.dat 0x029D8 65   # Mega Wall
+/data_iz/logic/en/command.dat 0x029F4 67   # Road Roller
+/data_iz/logic/en/command.dat 0x02A10 65   # Sleeping Dust
+/data_iz/logic/en/command.dat 0x02A2C 65   # Ignite Steal
+/data_iz/logic/en/command.dat 0x02A48 67   # Whale Guard
+/data_iz/logic/en/command.dat 0x02A64 65   # Whirlwind Force
+/data_iz/logic/en/command.dat 0x02A80 66   # Mad Express
+/data_iz/logic/en/command.dat 0x02A9C 65   # Frozen Steal
+/data_iz/logic/en/command.dat 0x02AB8 67   # Stone Wall
+/data_iz/logic/en/command.dat 0x02AD4 65   # Perfect Tower
+/data_iz/logic/en/command.dat 0x02BEC 03   # Mugen The Hand
+/data_iz/logic/en/command.dat 0x02C08 67   # Utter Gutsiness Catch
+/data_iz/logic/en/command.dat 0x02C24 65   # Fireball Head
+/data_iz/logic/en/command.dat 0x02C40 66   # Aurora Curtain
+/data_iz/logic/en/command.dat 0x02C5C 65   # Table-Turner
+/data_iz/logic/en/command.dat 0x02C78 65   # Flame Breath
+/data_iz/logic/en/command.dat 0x02C94 03   # Beast Fang
+/data_iz/logic/en/command.dat 0x02CB0 66   # Drill Smasher
+/data_iz/logic/en/command.dat 0x02CCC 65   # Clone Block
+/data_iz/logic/en/command.dat 0x02D04 67   # Claw Slash
+/data_iz/logic/en/command.dat 0x02D20 65   # Dual Smash
+/data_iz/logic/en/command.dat 0x02D3C 65   # Double Rocket
+/data_iz/logic/en/command.dat 0x02D58 67   # Flower Power
+/data_iz/logic/en/command.dat 0x02D74 65   # Swan Dive
+/data_iz/logic/en/command.dat 0x02D90 02   # Triple God Hand
+/data_iz/logic/en/command.dat 0x02DAC 66   # Black Hole
+/data_iz/logic/en/command.dat 0x02DC8 65   # Safety First
+/data_iz/logic/en/command.dat 0x02DE4 65   # Wormhole
+/data_iz/logic/en/command.dat 0x02E00 67   # Temporal Wall
+/data_iz/logic/en/command.dat 0x02E1C 65   # Procyon Net
+/data_iz/logic/en/command.dat 0x02E38 01   # Fist Of Justice
+/data_iz/logic/en/command.dat 0x02E54 65   # Burnout
+/data_iz/logic/en/command.dat 0x02E70 65   # Ice Block
+/data_iz/logic/en/command.dat 0x03148 67   # The Wall
+/data_iz/logic/en/command.dat 0x03164 65   # Horn Train
+/data_iz/logic/en/command.dat 0x03180 67   # Spinning Cut
+/data_iz/logic/en/command.dat 0x0319C 66   # Fire Tornado
+/data_iz/logic/en/command.dat 0x031B8 67   # Utter Gutsiness Bat
+/data_iz/logic/en/command.dat 0x031D4 65   # Shooting Star
+/data_iz/logic/en/command.dat 0x031F0 65   # Divine Stamp
+/data_iz/logic/en/command.dat 0x0320C 65   # Heavy Mettle
+/data_iz/logic/en/command.dat 0x03228 66   # The Tower
+/data_iz/logic/en/command.dat 0x03244 65   # Gravitation
+/data_iz/logic/en/command.dat 0x03260 66   # Supreme Spin
+/data_iz/logic/en/command.dat 0x0327C 65   # Volcano Cut
+/data_iz/logic/en/command.dat 0x03298 66   # Super Sumo Stomp
+/data_iz/logic/en/command.dat 0x032B4 65   # Asteroid Belt
+/data_iz/logic/en/command.dat 0x032EC 65   # Mega Wall
+/data_iz/logic/en/command.dat 0x03308 67   # Road Roller
+/data_iz/logic/en/command.dat 0x03324 65   # Whirlwind Force
+/data_iz/logic/en/command.dat 0x03340 67   # Stone Wall
+/data_iz/logic/en/command.dat 0x0335C 66   # Inazuma Drop
+/data_iz/logic/en/command.dat 0x03378 65   # Wrath Shot
+/data_iz/logic/en/command.dat 0x03394 65   # Inazuma-1
+/data_iz/logic/en/command.dat 0x033B0 65   # Hawk Shot
+/data_iz/logic/en/command.dat 0x033CC 66   # Rolling Kick
+/data_iz/logic/en/command.dat 0x033E8 65   # Condor Dive
+/data_iz/logic/en/command.dat 0x03404 65   # Back Tornado
+/data_iz/logic/en/command.dat 0x03420 65   # Tarzan Kick
+/data_iz/logic/en/command.dat 0x0343C 65   # Dark Tornado
+/data_iz/logic/en/command.dat 0x03458 65   # Meteor Blade
+/data_iz/logic/en/command.dat 0x03474 65   # Kung Fu Fighting
+/data_iz/logic/en/command.dat 0x03490 65   # Double Grenade
+/data_iz/logic/en/command.dat 0x034AC 65   # Gyro Head
+/data_iz/logic/en/command.dat 0x034C8 65   # Dragon Cannon
+/data_iz/logic/en/command.dat 0x034E4 66   # Double Wrath Shot
+/data_iz/logic/en/command.dat 0x03500 67   # Butterfly Trance
+/data_iz/logic/en/command.dat 0x0351C 65   # Double Tornado
+/data_iz/logic/en/command.dat 0x03538 66   # Atomic Flare
+/data_iz/logic/en/command.dat 0x03554 02   # Megaton Head
+/data_iz/logic/lvup_command.dat 0x0001 14
+/data_iz/logic/lvup_command.dat 0x0002 03
+/data_iz/logic/lvup_command.dat 0x0003 28
+/data_iz/logic/lvup_command.dat 0x0004 08
+/data_iz/logic/lvup_command.dat 0x0005 3C
+/data_iz/logic/lvup_command.dat 0x0006 0C
+/data_iz/logic/lvup_command.dat 0x0007 5A
+/data_iz/logic/lvup_command.dat 0x0008 10
+/data_iz/logic/lvup_command.dat 0x002A 0F
+/data_iz/logic/lvup_command.dat 0x002B 02
+/data_iz/logic/lvup_command.dat 0x002C 23
+/data_iz/logic/lvup_command.dat 0x002D 06
+/data_iz/logic/lvup_command.dat 0x002E 37
+/data_iz/logic/lvup_command.dat 0x002F 0A
+/data_iz/logic/lvup_command.dat 0x0030 50
+/data_iz/logic/lvup_command.dat 0x0031 0E
+/data_iz/logic/lvup_command.dat 0x0053 14
+/data_iz/logic/lvup_command.dat 0x0054 04
+/data_iz/logic/lvup_command.dat 0x0055 2D
+/data_iz/logic/lvup_command.dat 0x0056 0A
+/data_iz/logic/lvup_command.dat 0x0057 46
+/data_iz/logic/lvup_command.dat 0x0058 0E
+/data_iz/logic/lvup_command.dat 0x0059 64
+/data_iz/logic/lvup_command.dat 0x005A 12
+/data_iz/logic/lvup_command.dat 0x007C 09
+/data_iz/logic/lvup_command.dat 0x007D 03
+/data_iz/logic/lvup_command.dat 0x007E 1B
+/data_iz/logic/lvup_command.dat 0x00A5 06
+/data_iz/logic/lvup_command.dat 0x00A6 02
+/data_iz/logic/lvup_command.dat 0x00A7 15
+/data_iz/logic/lvup_command.dat 0x00CE 0F
+/data_iz/logic/lvup_command.dat 0x00CF 05
+/data_iz/logic/lvup_command.dat 0x00D0 21

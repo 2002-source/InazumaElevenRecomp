@@ -1,0 +1,62 @@
+# Game data: never commit ROMs, saves or anything extracted from them
+*.nds
+*.srl
+*.dsi
+*.sav
+*.dsv
+*.pak
+*.state
+*.sstate
+*.st[0-9]
+*.nss
+
+# Build output and binaries (they ship as GitHub Release assets, never in the repo)
+build*/
+*.exe
+*.dll
+*.zip
+*.o
+*.obj
+*.pyc
+__pycache__/
+
+# Generated code (built locally from each user's own ROM)
+generated/
+generated_perf/
+no-generated-code/
+main_*.cpp
+ov*_*.cpp
+
+# Local state
+data/
+saves/
+logs/
+*.log
+backups/
+launcher_v2/arte_local/
+launcher_v2/ajustes/roms_*/
+launcher_v2/ajustes/*_generado.json
+launcher_v2/resultado_*.json
+
+# Mods that are not distributed
+launcher_v2/ajustes/mods/gerentes/
+launcher_v2/ajustes/mods/truco_cuadernos_prueba/
+launcher_v2/ajustes/mods/truco_cuadernos_talentos/
+launcher_v2/ajustes/mods/viaje_rapido/
+
+# Ghidra / editors / OS
+*.gpr
+*.rep/
+*.lock
+*.lock~
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local machine config / generated at import (never commit)
+launcher_v2/python.cfg
+launcher_v2/python_l6.cfg
+launcher_v2/fuentes_v13_l7.json
+launcher_v2/ajustes/mods/*/exp_x2.pac

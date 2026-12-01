@@ -1,0 +1,15 @@
+nombre=Colores por afinidad
+nombre_en=Affinity colours
+descripcion=Los nombres de las supertécnicas salen con el color de su afinidad, como en Victory Road: fuego en rojo, aire en azul, bosque en verde y montaña en café. En el cartel de la escena de la técnica y en los botones del selector del partido.
+descripcion_en=Special move names are shown in the colour of their affinity, like in Victory Road: fire in red, wind in blue, wood in green and mountain in brown. On the move's scene banner and on the move buttons in matches.
+desbloqueo=Siempre activo.
+desbloqueo_en=Always on.
+nombre_fr=Couleurs par élément
+descripcion_fr=Les noms des techniques s'affichent dans la couleur de leur élément, comme dans Victory Road : feu en rouge, air en bleu, bois en vert et montagne en marron. Sur la bannière de la scène de la technique et sur les boutons des techniques pendant les matchs.
+desbloqueo_fr=Toujours actif.
+nombre_de=Farben nach Element
+descripcion_de=Die Namen der Spezialtechniken erscheinen in der Farbe ihres Elements, wie in Victory Road: Feuer rot, Wind blau, Wald grün und Berg braun. Im Banner der Technikszene und auf den Technik-Tasten im Spiel.
+desbloqueo_de=Immer aktiv.
+nombre_it=Colori per affinità
+descripcion_it=I nomi delle tecniche appaiono nel colore della loro affinità, come in Victory Road: fuoco in rosso, aria in blu, foresta in verde e montagna in marrone. Nel cartello della scena della tecnica e nei pulsanti delle tecniche in partita.
+desbloqueo_it=Sempre attivo.
