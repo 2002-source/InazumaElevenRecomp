@@ -1,0 +1,15 @@
+nombre=Voces japonesas
+nombre_en=Japanese voices
+descripcion=Voces originales japonesas. Requiere la ROM japonesa; al importarla, también se añade el Equipo Layton a Fichajes imposibles.
+descripcion_en=Original Japanese voices. Requires the Japanese ROM; importing it also adds the Layton Team to Impossible signings.
+desbloqueo=Importa la ROM japonesa desde Cargar ROM.
+desbloqueo_en=Import the Japanese ROM from Load ROM.
+nombre_fr=Voix japonaises
+descripcion_fr=Voix japonaises originales. Nécessite la ROM japonaise ; l'importer ajoute aussi l'équipe Layton à Recrues impossibles.
+desbloqueo_fr=Importe la ROM japonaise depuis Charger ROM.
+nombre_de=Japanische Stimmen
+descripcion_de=Originale japanische Stimmen. Benötigt die japanische ROM; beim Importieren kommt auch das Team Layton zu Unmögliche Transfers hinzu.
+desbloqueo_de=Importiere die japanische ROM über ROM laden.
+nombre_it=Voci giapponesi
+descripcion_it=Voci giapponesi originali. Richiede la ROM giapponese; importandola si aggiunge anche la squadra Layton a Ingaggi impossibili.
+desbloqueo_it=Importa la ROM giapponese da Carica ROM.

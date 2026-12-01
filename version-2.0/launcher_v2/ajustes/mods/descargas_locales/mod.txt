@@ -1,0 +1,15 @@
+nombre=Descargas locales
+nombre_en=Local downloads
+descripcion=Recibe el contenido Wi-Fi (CWF) y los desbloqueos de eventos de DS desde Descargas, sin internet.
+descripcion_en=Receive Wi-Fi content and DS event unlocks from Downloads while offline.
+desbloqueo=Siempre activo.
+desbloqueo_en=Always on.
+nombre_fr=Téléchargements locaux
+descripcion_fr=Reçois le contenu Wi-Fi et les déblocages d'événements DS depuis Téléchargements, sans internet.
+desbloqueo_fr=Toujours actif.
+nombre_de=Lokale Downloads
+descripcion_de=Erhalte die Wi-Fi-Inhalte und die DS-Event-Freischaltungen über Downloads, ohne Internet.
+desbloqueo_de=Immer aktiv.
+nombre_it=Download locali
+descripcion_it=Ricevi i contenuti Wi-Fi e gli sblocchi degli eventi DS da Download, senza internet.
+desbloqueo_it=Sempre attivo.

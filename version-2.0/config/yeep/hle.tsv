@@ -1,0 +1,30 @@
+# Functions whose recompiled body is replaced by a host implementation (runtime/src/hle.cpp).
+# IE1-NTR: solo las funciones del SDK y del motor que comparten IE1 e IE3; los ganchos de texto/furigana/nombres de IE3 no van.
+_ll_mul	ll_mul	CodeWarrior runtime -> native 64-bit math
+_ll_sdiv	ll_sdiv	native; entry shares body with _ll_mod
+_ll_mod	ll_mod	native
+_ull_div	ull_div	native
+_ull_mod	ull_mod	native; entry jumps into _ll_sdiv body
+_s32_div_f	s32_div	native; q in r0, r in r1
+_u32_div_f	u32_div	native; q in r0, r in r1
+DC_FlushAll	nop	no data cache on the host
+DC_InvalidateRange	nop	no data cache on the host
+DC_StoreRange	nop	no data cache on the host
+DC_FlushRange	nop	no data cache on the host
+DC_WaitWriteBufferEmpty	nop	no write buffer on the host
+IC_InvalidateAll	nop	recompiled code never changes
+IC_InvalidateRange	nop	recompiled code never changes
+OS_Halt	os_halt	waits for the next interrupt on the host scheduler
+OS_SaveContext	os_save_context	thread switch on host fibers
+OS_LoadContext	os_load_context	thread switch on host fibers
+CARDi_ReadRomWithCPU	card_read_cpu	copies from the user's ROM image instead of driving the card bus
+CARDi_TryReadCardDma	card_no_dma	forces the CPU path above (returns 0)
+OS_InitContext	os_init_context	forgets the host fiber of a reused OSContext
+FS_OpenFileEx	fs_open_file	logs the path to ie1_eur.log, then runs it
+FS_OpenFileFast	fs_open_file_fast	logs the file id to ie1_eur.log, then runs it
+FS_StartOverlay	fs_start_overlay	marks the overlay active for indirect calls, then runs it
+OS_IrqHandler	os_irq_handler	IRQ dispatch + OS_IrqHandler_ThreadSwitch on host fibers (lr tricks and stack switching)
+Task_RunAll	task_run_all	game coroutines on host fibers (they switch guest stacks and jump into the middle of Task_Yield)
+Task_Yield	task_yield	back to the scheduler fiber
+Task_Exit	task_exit	ends the task's fiber
+blob_ov088_02179fd4	mobiclip_decode	decodificador Mobiclip (ARM a mano, saltos calculados): en el intérprete

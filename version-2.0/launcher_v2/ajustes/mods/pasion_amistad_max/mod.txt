@@ -1,0 +1,16 @@
+nombre=Pasión y Amistad al máximo
+autor=ie1recomp
+descripcion=Mantiene la Pasión y la Amistad en 999.999 mientras el mod esté activo. Al quitarlo te quedas con lo que tengas.
+nombre_fr=Passion et Amitié au max
+descripcion_fr=Garde la Passion et l'Amitié à 999 999 tant que le mod est actif. Si tu le désactives, tu gardes ce que tu as.
+desbloqueo_fr=Toujours actif.
+nombre_de=Leidenschaft und Freundschaft max
+descripcion_de=Hält Leidenschaft und Freundschaft auf 999.999, solange der Mod aktiv ist. Wenn du ihn abschaltest, behältst du, was du hast.
+desbloqueo_de=Immer aktiv.
+nombre_it=Passione e Amicizia al massimo
+descripcion_it=Mantiene Passione e Amicizia a 999.999 finché il mod è attivo. Se lo disattivi, ti resta quello che hai.
+desbloqueo_it=Sempre attivo.
+nombre_en=Max Passion and Friendship
+descripcion_en=Keeps Passion and Friendship at 999,999 while the mod is active. When you turn it off you keep whatever you have.
+desbloqueo=Siempre activo.
+desbloqueo_en=Always on.

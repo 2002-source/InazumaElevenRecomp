@@ -1,0 +1,15 @@
+nombre=Valor en las supertécnicas
+nombre_en=Total power in special moves
+descripcion=Muestra el Valor total de cada jugador en las escenas de las supertécnicas: los dos valores en los duelos de regate, defensa y tiro-bloqueo, el del tiro mientras se calcula y, al llegar al portero, con cuánto llega el tiro (contando la distancia) y la parada. El ganador sale en rojo. En duelos y paradas la barra de PT pasa al centro.
+descripcion_en=Shows each player's Total power during special move scenes: both values in dribble, block and shot-block duels, the shot's value while it is calculated and, when it reaches the keeper, how much power the shot arrives with (including distance) and the keeper's. The winner is shown in red. In duels and saves the TP bar moves to the centre.
+desbloqueo=Siempre activo: se ve en cualquier partido al usar o recibir una supertécnica.
+desbloqueo_en=Always on: you see it in any match when a special move is used.
+nombre_fr=Puissance dans les techniques
+descripcion_fr=Affiche la puissance totale de chaque joueur pendant les scènes des techniques : les deux valeurs dans les duels de dribble, de défense et tir-contre, celle du tir pendant son calcul et, quand il arrive au gardien, la puissance avec laquelle il arrive (distance comprise) et celle de l'arrêt. Le gagnant s'affiche en rouge. Dans les duels et les arrêts, la barre de PT passe au centre.
+desbloqueo_fr=Toujours actif : visible dans n'importe quel match quand une technique est utilisée.
+nombre_de=Kraft bei Spezialtechniken
+descripcion_de=Zeigt die Gesamtkraft jedes Spielers in den Szenen der Spezialtechniken: beide Werte bei Dribbling-, Abwehr- und Schuss-Block-Duellen, den Wert des Schusses während der Berechnung und, wenn er den Torwart erreicht, mit wie viel Kraft er ankommt (mit Entfernung) und die der Parade. Der Sieger erscheint rot. Bei Duellen und Paraden wandert die TP-Leiste in die Mitte.
+desbloqueo_de=Immer aktiv: in jedem Spiel zu sehen, wenn eine Spezialtechnik eingesetzt wird.
+nombre_it=Potenza nelle tecniche
+descripcion_it=Mostra la potenza totale di ogni giocatore nelle scene delle tecniche: i due valori nei duelli di dribbling, difesa e tiro-blocco, quello del tiro mentre viene calcolato e, quando arriva al portiere, con quanta potenza arriva (distanza compresa) e quella della parata. Il vincitore appare in rosso. Nei duelli e nelle parate la barra dei PT passa al centro.
+desbloqueo_it=Sempre attivo: si vede in qualsiasi partita quando si usa una tecnica.

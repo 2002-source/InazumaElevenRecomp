@@ -1,0 +1,12 @@
+# Nombres comprobados a mano en IE1 EU (desensamblado). tools/emparejar.py los pone por encima de los automáticos.
+# module	address	name	evidence
+main	0x0209d240	Task_ClearEntries	pone a 0 las 16 entradas de 0x020FC754 (IE3 0x0206edc0)
+main	0x0209d264	Task_Exit	borra el sp de la tarea actual ([0x020FC750]) y salta a la pila del planificador
+main	0x0209d2a0	Task_SwitchToScheduler	guarda sp en 0x020FC754[i], carga sp de 0x020FC74C, pop pc
+main	0x0209d2dc	Task_Yield	push r1-r12/lr y bl Task_SwitchToScheduler
+main	0x0209d350	Task_YieldFrames	Task_Yield n veces
+main	0x0209d378	Task_Trampoline	llama a la entrada de la tabla 0x020FC794 y luego Task_Exit
+main	0x0209d3a0	Task_Create	monta el marco inicial y toma un hueco libre de 0x020FC754
+main	0x0209d420	Task_Start	Task_Create(Task_Trampoline) y guarda la entrada en 0x020FC794
+main	0x0209d444	Task_SwitchToTask	guarda sp del planificador y carga el de la tarea actual
+main	0x0209d480	Task_RunAll	planificador por fotograma: reanuda las 16 tareas
