@@ -16,7 +16,7 @@ import hashlib, json, os, shutil, struct, subprocess, sys, tempfile
 from pathlib import Path
 
 MODS = ("fichajes_imposibles", "gerentes")
-GENERADOS = ("pk", "idioma", "data_iz", "fichajes.cfg")      # lo que escribe el generador
+GENERADOS = ("pk", "idioma", "data_iz", "fichajes.cfg", "album.cfg")      # lo que escribe el generador
 LANGS = ("es", "fr", "de", "it")
 VERSION = 1
 
@@ -78,7 +78,20 @@ def layton(root, rom_jp, atomic):
             raise
 
 
-def _clave(root, base_sha):
+def extension_activa(root, activos):
+    """ext_tablas_jugadores (mod de datos que amplia las tablas por fila de unidad): solo si esta ACTIVO y su manifiesto es valido.
+    Sin ella Gerentes no anade personajes nuevos y sigue igual (como el Equipo Layton sin la ROM japonesa)."""
+    if "ext_tablas_jugadores" not in activos:
+        return False
+    try:
+        import mods_l21
+        mods_l21.manifest(root / "ajustes" / "mods", "ext_tablas_jugadores")
+        return True
+    except Exception:
+        return False
+
+
+def _clave(root, base_sha, ext=False):
     h = hashlib.sha256()
     h.update(f"L20 v{VERSION}\n".encode())
     for f in sorted(generadores(root).glob("*.py")):
@@ -90,6 +103,7 @@ def _clave(root, base_sha):
         h.update(l.encode()); h.update(m.read_bytes() if m.is_file() else b"-")
     jl = layton_listo(root)
     h.update((jl / "manifest.json").read_bytes() if jl else b"sin layton")
+    h.update(b"con extension de tablas" if ext else b"sin extension de tablas")
     oj = root / "ajustes" / "mods" / "ojeo_instantaneo" / "pk" / "eve" / "97000001.lz"
     h.update(oj.read_bytes() if oj.is_file() else b"sin ojeo")
     return h.hexdigest()
@@ -120,7 +134,8 @@ def generar(root, bd, activos, log=print):
     gen = generadores(root) / "crear_fichajes_imposibles.py"
     if not gen.is_file():
         raise ValueError("Falta generadores_l20/crear_fichajes_imposibles.py")
-    clave = _clave(root, _sha(bytes(bd)))
+    ext = extension_activa(root, activos)
+    clave = _clave(root, _sha(bytes(bd)), ext)
     if _sellos_bien(mods, clave):
         return True
     jl = layton_listo(root)
@@ -144,7 +159,7 @@ def generar(root, bd, activos, log=print):
             shutil.copy2(oj, stage / "ojeo_instantaneo" / "pk" / "eve" / "97000001.lz")
         mod_txt = {m: (mods / m / "mod.txt").read_bytes() for m in MODS if (mods / m / "mod.txt").is_file()}
         args = [sys.executable, "-I", str(gen), "--rom", str(rom), "--idiomas", str(root / "ajustes" / "roms_l6"),
-                "--mods", str(stage)] + (["--layton", str(jl)] if jl else [])
+                "--mods", str(stage)] + (["--layton", str(jl)] if jl else []) + (["--extension"] if ext else [])
         env = dict(os.environ, PYTHONPATH=str(generadores(root)), PYTHONIOENCODING="utf-8")
         with open(registro, "w", encoding="utf-8") as reg:
             r = subprocess.run(args, stdout=reg, stderr=subprocess.STDOUT, cwd=str(generadores(root)), env=env)
@@ -158,7 +173,7 @@ def generar(root, bd, activos, log=print):
                 (d / "mod.txt").write_bytes(mod_txt[m])
             files = {f.relative_to(d).as_posix(): _sha(f.read_bytes()) for f in d.rglob("*")
                      if f.is_file() and f.name != "l20_generado.json"}
-            (d / "l20_generado.json").write_text(json.dumps({"clave": clave, "layton": bool(jl), "files": files}, indent=1),
+            (d / "l20_generado.json").write_text(json.dumps({"clave": clave, "layton": bool(jl), "extension": ext, "files": files}, indent=1),
                                                 encoding="utf-8")
         for m in MODS:                                   # cambiar las carpetas (con vuelta atras)
             viejo = t / ("viejo_" + m)

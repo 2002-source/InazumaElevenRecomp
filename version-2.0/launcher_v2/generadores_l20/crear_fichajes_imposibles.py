@@ -919,9 +919,21 @@ GUIONES_REUSADOS |= {g["guion"] for g in GERENTES}
 UNIDADES_GERENTES = {0x9A9, 0x9AA, 0x9AB, 0x9A5}   # Nelly, Celia, Silvia y Aurelia (jugadoras)
 
 MOD_TXT_GERENTES = {
-    "nombre": "Gerentes", "nombre_en": "Managers",
-    "descripcion": "Puedes ojear a Nelly, Silvia, Celia y Aurelia con Celia al terminar la historia. "
-                   "Nelly te espera en su despacho y Silvia cerca de la casa de Mark.",
+    'nombre': 'Gerentes',
+    'nombre_en': 'Managers',
+    'nombre_fr': 'Managers',
+    'nombre_de': 'Managerinnen',
+    'nombre_it': 'Manager',
+    'descripcion': 'Permite fichar a las gerentes al terminar la historia.',
+    'descripcion_en': 'Lets you recruit the managers after finishing the story.',
+    'descripcion_fr': "Permet de recruter les managers après avoir terminé l'histoire.",
+    'descripcion_de': 'Ermöglicht es, die Managerinnen nach dem Ende der Geschichte anzuwerben.',
+    'descripcion_it': 'Permette di reclutare le manager dopo aver finito la storia.',
+    'desbloqueo': 'Al terminar la historia.',
+    'desbloqueo_en': 'After finishing the story.',
+    'desbloqueo_fr': "Après avoir terminé l'histoire.",
+    'desbloqueo_de': 'Nach dem Ende der Geschichte.',
+    'desbloqueo_it': 'Dopo aver finito la storia.',
 }
 
 
@@ -1782,7 +1794,9 @@ def salida_periodista(datos, original, textos_originales):
     for lang, entradas in bancos.items():
         validas = []
         for i, pos, contenido in entradas:
-            x = por_id[i]
+            x = por_id.get(i)                 # L25c: instruccion que el guion rehecho ya no tiene
+            if x is None:
+                continue
             if 1 <= pos <= x.argc and x.tipo(pos - 1) == 3:
                 validas.append([nuevos[i], pos, contenido])
         bancos[lang] = validas
@@ -1819,7 +1833,9 @@ def club_aurelia(tabla, busqueda, fila, lang):
     if lang == "es":
         # El ojeo español separa el club en el byte 8 (overlay 19).
         # Reservar la primera línea para que el nombre completo quede en la segunda.
-        etiqueta = b" " * 8 + etiqueta
+        etiqueta = etiqueta + b"    "      # el ojeo parte el club en len-4: 4 espacios al final y sale en una linea (como equipo_layton.arreglar_clubes)
+    if lang == "fr":
+        etiqueta = etiqueta + b"    "
     entrada[:31] = etiqueta.ljust(31, bytes(1))
     datos[32*nuevo:32*(nuevo+1)] = entrada
     busqueda[fila + 46] = nuevo
@@ -2071,6 +2087,7 @@ def main(argv=None, rom_bytes=None):
     # ROM.nds o --layton CARPETA (la que deja el lanzador al importar la japonesa).
     ap.add_argument("--rom-jp")
     ap.add_argument("--layton")
+    ap.add_argument("--extension", action="store_true")   # ext_tablas_jugadores activo: se pueden anadir personajes nuevos (filas 2064+)
     a = ap.parse_args(argv)
     if a.sin:
         FICHAJES[:] = [f for f in FICHAJES if not any(x.lower() in f["nombre"].lower() for x in a.sin)]
@@ -2090,9 +2107,21 @@ def main(argv=None, rom_bytes=None):
             try: equipo_layton.aplicar(N, sys.modules[__name__], rom, de_idioma, idiomas, salida, jp_layton)
             finally: N.OTROS_GUIONES[:] = guardado
         return salida
+    def con_extension(salida):
+        if a.extension:
+            import extension_jugadores
+            extension_jugadores.aplicar(N, sys.modules[__name__], rom, de_idioma, idiomas, salida)
+            # marca para el C++ (paginas del album, parte de la Extension): sin ella no se instala nada
+            salida["album.cfg"] = b"# paginas del album (Extension de tablas de jugadores)\n"
+        else:
+            print("Sin ext_tablas_jugadores activo: no se anaden personajes nuevos (Gerentes sigue igual).")
+        return salida
     E = dict(N.pk_leer(N.archivo_rom(rom, "/data_iz/script/eve.pkh"), N.archivo_rom(rom, "/data_iz/script/eve.pkb")))
     MCH = dict(N.pk_leer(N.archivo_rom(rom, "/data_iz/script/mch.pkh"), N.archivo_rom(rom, "/data_iz/script/mch.pkb")))
 
+    if a.extension and not a.sin_gerentes:
+        import extension_jugadores
+        extension_jugadores.registrar(N, sys.modules[__name__], rom)
     if not a.sin_gerentes:
         celia = next(f for f in GERENTES if f["unidad"] == 0x9AA)
         celia["ropa_mapa"], uniforme_celia = crear_uniforme_celia(rom)
@@ -2140,6 +2169,10 @@ def main(argv=None, rom_bytes=None):
         sd = bytearray(N.archivo_rom(rom, "/data_iz/logic/ScoutData.dat"))     # niveles del ojeo de Celia
         originales = {l: (bytes(usearch[l]), bytes(equipos[l][2]), bytes(games[l]), bytes(unitbase[l])) for l in idiomas}
         hh0, sd0 = bytes(hh), bytes(sd)
+        if a.extension and not a.sin_gerentes and any(f.get('nombre') == 'Camellia Travis' for f in LISTA):
+            import extension_jugadores
+            for l in idiomas:
+                extension_jugadores.preparar(N, rom, l, usearch[l], unitbase[l])
         th_en, ids_en, tb_en = equipos["en"]
         # ancho de los nombres en la lista de Nelly (ver nombre_corto)
         ancho_nombre = fuente_nftr(N.archivo_rom(rom, "/data_iz/font/FONT12T.NFTR"))
@@ -2530,7 +2563,7 @@ def main(argv=None, rom_bytes=None):
     import contextlib, io
     def escribir(mod, salida, mod_txt):
         dest = os.path.join(a.mods, mod)
-        for viejo in ("pk", "idioma", "data_iz", "fichajes.cfg"):  # versiones anteriores
+        for viejo in ("pk", "idioma", "data_iz", "fichajes.cfg", "album.cfg"):  # versiones anteriores
             q = os.path.join(dest, viejo)
             shutil.rmtree(q, ignore_errors=True) if os.path.isdir(q) else (os.path.exists(q) and os.remove(q))
         for rel, datos in salida.items():
@@ -2550,8 +2583,9 @@ def main(argv=None, rom_bytes=None):
     print("\n=== Gerentes ===")
     salida_g = construir(GERENTES, False)
     salida_g.update(uniforme_celia)
+    salida_g = con_extension(salida_g)
     with contextlib.redirect_stdout(io.StringIO()):
-        salida_fg = con_layton(construir(FICHAJES + GERENTES, True))
+        salida_fg = con_extension(con_layton(construir(FICHAJES + GERENTES, True)))
     juntos = 0
     for rel in list(salida_g):
         if rel == "fichajes.cfg" or rel not in salida_f or salida_fg.get(rel) in (None, salida_g[rel]):

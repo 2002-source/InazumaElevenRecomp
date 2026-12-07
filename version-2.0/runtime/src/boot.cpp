@@ -7,6 +7,7 @@
 #include "fiber.h"
 #include "pxi.h"
 #include "runtime.h"
+#include "ie1_expansion_probe.hpp"
 
 namespace ntr {
 
@@ -58,6 +59,8 @@ void game_entry(void* arg) {
              arm9_size = rom_read32(0x2C);
 
     memory_init();
+    // IE1 expansion diagnostic E10
+    if (!ie1_probe::run()) { NTR_LOG("[expansion-probe] FAIL: boot cancelled\n"); std::abort(); }
     gpu_init();
     gpu3d_init();
     std::vector<uint8_t> buf(arm9_size);

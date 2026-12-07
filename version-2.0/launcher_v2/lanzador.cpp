@@ -11,6 +11,7 @@
 
 #include "lanzador_ui.hpp"
 #include "bienvenida.hpp"
+#include "carga_sdl_l27.hpp"   // L27
 #include <cstdlib>
 #include <functional>
 #include <array>
@@ -34,6 +35,7 @@ struct Rutas {
 };
 static fs::path base_datos_l21(const char* bp){fs::path b=bp?fs::u8path(bp):fs::current_path();return fs::is_directory(b/"data")?b/"data":b;}  // IE1-NTR L21
 __attribute__((used)) static const char k_diseno_l21[]="IE1NTR_DISENO_DATA_2";
+__attribute__((used)) static const char k_compilar_l24[]="IE1NTR_L24_COMPILAR";
 Rutas leer_rutas() {
     Rutas r;
     const char* bp=SDL_GetBasePath();
@@ -74,6 +76,7 @@ void mensaje(SDL_Window* win,const char* msg,bool error=false) {
 {"The game executable or configuration is missing.","No se encuentra el ejecutable o la configuración del juego."},
 {"Could not save settings. Check ie1_eur.ini.","No se guardaron los ajustes. Revisa ie1_eur.ini."},
 {"The game is already running.","El juego ya está abierto."},
+{"Could not prepare the game. See juego_l24.log.","No se pudo preparar el juego. Consulta juego_l24.log."},
 {"Missing ARM9 text patch. See roms_l6.log.","Falta el parche de textos ARM9. Consulta roms_l6.log."},
 {"Could not start IE1-NTR. Check the DLLs beside the game executable.","No se pudo iniciar IE1-NTR. Comprueba las DLL junto al ejecutable."},
 {"The game exited with an error. Check the logs/sessoes folder.","El juego se cerró con un error. Consulta la carpeta logs/sessoes."},
@@ -89,7 +92,7 @@ void mensaje(SDL_Window* win,const char* msg,bool error=false) {
         if(k>=0){auto it=otros.find(msg);if(it!=otros.end())msg=it->second[size_t(k)];}
     }
 
-    SDL_ShowSimpleMessageBox(error?SDL_MESSAGEBOX_ERROR:SDL_MESSAGEBOX_INFORMATION,"Inazuma Eleven Recomp V.2.0",msg,win);
+    SDL_ShowSimpleMessageBox(error?SDL_MESSAGEBOX_ERROR:SDL_MESSAGEBOX_INFORMATION,"Inazuma Eleven Recomp V.2.0.1",msg,win);
 }
 #if defined(_WIN32)
 // Windows dialog: paths with accents and spaces are not converted to ANSI.
@@ -145,11 +148,31 @@ struct TituloL14 {
     SDL_Window* win; std::string old;
     explicit TituloL14(SDL_Window* w):win(w){if(w){const char* t=SDL_GetWindowTitle(w);if(t)old=t;}}
     ~TituloL14(){if(win)SDL_SetWindowTitle(win,old.c_str());}
-    void update(const std::string& phase,Uint64 start){if(win){auto t=old+" | "+phase+" ("+std::to_string((SDL_GetTicks()-start)/1000)+" s)";SDL_SetWindowTitle(win,t.c_str());}}
+    void update(const std::string&,Uint64){}   // L28: el titulo de la ventana no cambia durante la carga
 };
 static void espera_eventos_l14(){SDL_Event ev;while(SDL_PollEvent(&ev)){} } // discard actions during preparation
 static void log_arranque_l14(const Rutas& r,const std::string& text){std::ofstream f(r.base/"arranque_L14.log",std::ios::app);f<<text<<std::endl;}
 static BOOL CALLBACK ventana_juego_l14(HWND w,LPARAM param){auto* data=reinterpret_cast<std::pair<DWORD,bool>*>(param);DWORD pid=0;GetWindowThreadProcessId(w,&pid);if(pid==data->first&&IsWindowVisible(w)&&!GetWindow(w,GW_OWNER)){data->second=true;return FALSE;}return TRUE;}
+// IE1-NTR L24: avance de la compilacion del juego (ultima linea DESCARGA/PASO/PROGRESO de juego_l24.log).
+static std::string progreso_l24(const fs::path& log){
+    std::ifstream f(log,std::ios::binary);if(!f)return {};f.seekg(0,std::ios::end);const long long n=(long long)f.tellg();if(n<=0)return {};
+    const long long s=n>4096?n-4096:0;f.seekg(s);std::string t(size_t(n-s),'\0');f.read(t.data(),std::streamsize(t.size()));t.resize(size_t(f.gcount()));
+    std::string last;size_t p=0;
+    while(p<t.size()){size_t e=t.find('\n',p);if(e==std::string::npos)break;std::string l=t.substr(p,e-p);if(!l.empty()&&l.back()=='\r')l.pop_back();
+        if(l.rfind("PASO ",0)==0||l.rfind("PROGRESO ",0)==0||l.rfind("DESCARGA ",0)==0)last=l;p=e+1;}
+    if(last.empty())return {};
+    std::string num=last.substr(last.find(' ')+1);num=num.substr(0,num.find(' '));const bool es=ui_es_l7();
+    if(last.rfind("PROGRESO",0)==0)return std::string(es?"Compilando el juego ":"Compiling the game ")+num;
+    if(last.rfind("DESCARGA",0)==0)return std::string(es?"Descargando el compilador ":"Downloading the compiler ")+num+" MB";
+    return std::string(es?"Preparando el juego, paso ":"Preparing the game, step ")+num;
+}
+// IE1-NTR L27: progreso en pantalla del paso que corre (registro propio de cada accion).
+static bienv::EstadoCarga estado_accion_l27(const std::wstring& action,const fs::path& log){
+    const bool es=ui_es_l7();
+    if(action==L"build")return l27::estado_compilar(l27::cola(log),es);
+    if(action==L"prepare"||action==L"init")return l27::estado_texto(es?"Preparando ROM y mods":"Preparing ROM and mods",es?"Comprobando tus archivos…":"Checking your files…");
+    return l27::estado_texto(es?"Importando la ROM":"Importing the ROM",es?"Comprobando y preparando tu ROM…":"Checking and preparing your ROM…");
+}
 // IE1-NTR L6: run the local ROM preparer without shell interpolation.
 // IE1-NTR L17: 0 bien, 1 falta Python, 2 no se pudo abrir, 3 fallo (ver registro), 4 no se pudo escribir el registro.
 int rom_helper_l17(const Rutas& r,SDL_Window* win,const std::wstring& action,const std::wstring& lang,const fs::path& source,const std::function<void()>& tick) {
@@ -161,7 +184,7 @@ int rom_helper_l17(const Rutas& r,SDL_Window* win,const std::wstring& action,con
     if(!source.empty())cmd+=L" --source "+quote(source.wstring());
     // The base path can end in a separator: Windows quotes need the final separator removed.
     auto at=cmd.find(L" --pak ");if(at!=std::wstring::npos&&at>=2&&cmd[at-2]==L'\\')cmd.erase(at-2,1);
-    SECURITY_ATTRIBUTES sa{sizeof(sa),nullptr,TRUE};auto log=r.base/(action==L"init"?"roms_l6_init.log":action==L"prepare"?"roms_l6.log":"roms_l6_import.log");
+    SECURITY_ATTRIBUTES sa{sizeof(sa),nullptr,TRUE};auto log=r.base/(action==L"init"?"roms_l6_init.log":action==L"prepare"?"roms_l6.log":action==L"build"?"juego_l24.log":"roms_l6_import.log");
     HANDLE h=CreateFileW(log.c_str(),GENERIC_WRITE,FILE_SHARE_READ,&sa,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);
     if(h==INVALID_HANDLE_VALUE)return 4;
     HANDLE input=CreateFileW(L"NUL",GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,OPEN_EXISTING,0,nullptr);
@@ -170,7 +193,8 @@ int rom_helper_l17(const Rutas& r,SDL_Window* win,const std::wstring& action,con
     if(!ok)return 2;
     TituloL14 title(win);const auto begin=SDL_GetTicks();DWORD code=1;DWORD wait=WAIT_TIMEOUT;
     const std::string phase=ui_es_l7()?"Preparando ROM y mods; registro: roms_l6.log":"Preparing ROM and mods; log: roms_l6.log";
-    while((wait=WaitForSingleObject(pi.hProcess,tick?33:100))==WAIT_TIMEOUT){title.update(phase,begin);if(tick)tick();else espera_eventos_l14();}
+    l27::Pantalla pant_l27(tick?nullptr:win,ui_es_l7());   // L27: pantalla de carga con barra (si hay ventana)
+    while((wait=WaitForSingleObject(pi.hProcess,(tick||pant_l27.ok)?33:100))==WAIT_TIMEOUT){const std::string ph24=action==L"build"?progreso_l24(log):std::string();title.update(ph24.empty()?phase:ph24,begin);if(tick)tick();else{if(pant_l27.ok)pant_l27.mostrar(estado_accion_l27(action,log),(SDL_GetTicks()-begin)/1000.0);espera_eventos_l14();}}
     if(wait==WAIT_OBJECT_0)GetExitCodeProcess(pi.hProcess,&code);
     CloseHandle(pi.hThread);CloseHandle(pi.hProcess);
     return code?3:0;
@@ -182,7 +206,8 @@ bool rom_helper(const Rutas& r,SDL_Window* win,const std::wstring& action,const 
         case 2: mensaje(win,"Could not run ROM importer. See roms_l6.log.",true);return false;
         case 4: mensaje(win,"Cannot write roms_l6.log / No se puede escribir roms_l6.log.",true);return false;
         default:
-            if(action==L"prepare")mensaje(win,"ROM preparation failed. See roms_l6.log. Original ROM and save unchanged.",true);
+            if(action==L"build")mensaje(win,"Could not prepare the game. See juego_l24.log.",true);
+            else if(action==L"prepare")mensaje(win,"ROM preparation failed. See roms_l6.log. Original ROM and save unchanged.",true);
             else mensaje(win,"ROM import/init failed. See roms_l6_import.log or roms_l6_init.log / Falló importación o inicio.",true);
             return false;
     }
@@ -195,10 +220,74 @@ void importar_rom(const Rutas& r,SDL_Window* win,int index){
     if(rom_helper(r,win,ie2?L"import-ie2":L"import",codes[index],fs::path(nombre)))mensaje(win,ie2?"Firestorm resources imported. Open Mods to enable IE2 mechanics.":(index==5?"Japanese ROM imported: the Japanese voices mod is unlocked (enable it in Mods) and the Layton Team joins the Impossible signings mod.":"ROM imported. Select text and voice languages in Options."));
 }
 
+// IE1-NTR L27: actualizaciones automaticas. updater.py (Python del paquete) consulta GitHub, descarga y aplica.
+static std::wstring sin_barra_l27(fs::path p){std::wstring s=p.lexically_normal().wstring();while(s.size()>3&&(s.back()==L'\\'||s.back()==L'/'))s.pop_back();return s;}
+// 0 bien, 1 falta Python, 2 no se pudo abrir, 3 fallo. est recibe la ruta del registro de este paso.
+static int py_l27(const Rutas& r,SDL_Window* win,const std::wstring& args,const char* logname,const std::function<bienv::EstadoCarga(const fs::path&)>& est){
+    auto c=leer_cfg(r.base/"python.cfg");auto python=fs::u8path(c["python"]);if(python.is_relative())python=(r.base/python).lexically_normal();
+    if(!fs::is_regular_file(python))return 1;
+    auto q=[](const std::wstring& x){return L"\""+x+L"\"";};
+    std::wstring cmd=q(python.wstring())+L" -I -u "+q((r.base/"updater.py").wstring())+L" "+args+L" --launcher "+q(sin_barra_l27(r.base));
+    SECURITY_ATTRIBUTES sa{sizeof(sa),nullptr,TRUE};const auto log=r.base/logname;
+    HANDLE h=CreateFileW(log.c_str(),GENERIC_WRITE,FILE_SHARE_READ,&sa,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,nullptr);if(h==INVALID_HANDLE_VALUE)return 2;
+    HANDLE in=CreateFileW(L"NUL",GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE,&sa,OPEN_EXISTING,0,nullptr);
+    STARTUPINFOW si{};si.cb=sizeof(si);si.dwFlags=STARTF_USESTDHANDLES;si.hStdOutput=h;si.hStdError=h;si.hStdInput=in;PROCESS_INFORMATION pi{};
+    BOOL ok=CreateProcessW(python.c_str(),cmd.data(),nullptr,nullptr,TRUE,CREATE_NO_WINDOW,nullptr,r.base.c_str(),&si,&pi);CloseHandle(h);if(in!=INVALID_HANDLE_VALUE)CloseHandle(in);
+    if(!ok)return 2;
+    l27::Pantalla pant(win,ui_es_l7());const auto t0=SDL_GetTicks();DWORD code=1,wait;
+    while((wait=WaitForSingleObject(pi.hProcess,33))==WAIT_TIMEOUT){if(pant.ok)pant.mostrar(est(log),(SDL_GetTicks()-t0)/1000.0);espera_eventos_l14();}
+    if(wait==WAIT_OBJECT_0)GetExitCodeProcess(pi.hProcess,&code);
+    CloseHandle(pi.hThread);CloseHandle(pi.hProcess);return code?3:0;
+}
+static std::string texto_l27(const fs::path& p){std::ifstream f(p,std::ios::binary);return std::string((std::istreambuf_iterator<char>(f)),std::istreambuf_iterator<char>());}
+// Valor simple de una clave de actualizacion.json: "k": "texto" o "k": 123 (suficiente para el JSON que escribe updater.py).
+static std::string json_l27(const std::string& t,const char* k){
+    auto p=t.find(std::string("\"")+k+"\"");if(p==std::string::npos)return {};p=t.find(':',p);if(p==std::string::npos)return {};++p;
+    while(p<t.size()&&t[p]==' ')++p;std::string v;
+    if(p<t.size()&&t[p]=='"'){for(++p;p<t.size()&&t[p]!='"';++p){if(t[p]=='\\'&&p+1<t.size()){++p;if(t[p]=='n')v+='\n';else if(t[p]=='u')p+=4;else v+=t[p];}else v+=t[p];}}
+    else while(p<t.size()&&t[p]!=','&&t[p]!='\n'&&t[p]!='}')v+=t[p++];
+    return v;
+}
+// true = el lanzador debe cerrarse: updater.py aplicar copia la version nueva y lo vuelve a abrir.
+bool actualizar_l27(const Rutas& r,SDL_Window* win){
+    std::error_code ec;const bool es=ui_es_l7();
+    if(leer_cfg(r.datos/"actualizaciones.cfg")["auto"]=="0")return false;
+    if(!fs::is_regular_file(r.base/"version.txt",ec)||!fs::is_regular_file(r.base/"updater.py",ec)||juego_abierto(r))return false;
+    const auto est_json=r.datos/"actualizacion.json";const long long ahora=(long long)std::time(nullptr);
+    std::string js=texto_l27(est_json);
+    if(js.empty()||ahora-std::atoll(json_l27(js,"comprobado").c_str())>6*3600){
+        const int c=py_l27(r,win,L"comprobar","actualizar_l27_paso.log",[&](const fs::path&){return l27::estado_texto(es?"Buscando actualizaciones":"Checking for updates",es?"Conectando con GitHub…":"Connecting to GitHub…");});
+        if(c!=0)return false;
+        js=texto_l27(est_json);
+    }
+    if(json_l27(js,"estado")!="nueva")return false;
+    const std::string nueva=json_l27(js,"ultima"),actual=json_l27(js,"actual");
+    {auto p=leer_cfg(r.datos/"actualizacion_pospuesta.cfg");if(p["version"]==nueva&&ahora-std::atoll(p["hasta"].c_str())<0)return false;}
+    std::string notas=json_l27(js,"notas");if(notas.size()>500){notas.resize(500);notas+="…";}
+    const std::string msg=(es?"Hay una versión nueva: ":"A new version is available: ")+nueva+(es?" (tienes la ":" (you have ")+actual+(es?").\n\n":").\n\n")+(notas.empty()?"":notas+"\n\n")+
+        (es?"¿Descargarla e instalarla ahora? Tus partidas, ajustes, ROM importada y mods activados se conservan.":"Download and install it now? Your saves, settings, imported ROM and enabled mods are kept.");
+    SDL_MessageBoxButtonData bt[2]={{SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT,1,es?"Actualizar ahora":"Update now"},{SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT,0,es?"Más tarde":"Later"}};
+    SDL_MessageBoxData md{};md.flags=SDL_MESSAGEBOX_INFORMATION;md.window=win;md.title="Inazuma Eleven Recomp V.2.0.1";md.message=msg.c_str();md.numbuttons=2;md.buttons=bt;
+    int eleg=0;if(!SDL_ShowMessageBox(&md,&eleg)||eleg!=1){
+        std::ofstream(r.datos/"actualizacion_pospuesta.cfg")<<"version="<<nueva<<"\nhasta="<<(ahora+24*3600)<<"\n";return false;}
+    const int c=py_l27(r,win,L"descargar","actualizar_l27_paso.log",[&](const fs::path& log){return l27::estado_actualizar(l27::cola(log),es);});
+    if(c!=0){SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"Inazuma Eleven Recomp V.2.0.1",es?"No se pudo descargar la actualización. Sigues con la versión actual. Detalles en actualizar_l27.log.":"The update could not be downloaded. You keep the current version. Details in actualizar_l27.log.",win);return false;}
+    SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION,"Inazuma Eleven Recomp V.2.0.1",es?"Actualización descargada. El lanzador se cerrará un momento para instalarla y se volverá a abrir solo. Si el juego cambió, se recompilará la próxima vez que pulses Jugar.":"Update downloaded. The launcher will close for a moment to install it and reopen by itself. If the game changed, it will be recompiled the next time you press Play.",win);
+    auto c2=leer_cfg(r.base/"python.cfg");auto python=fs::u8path(c2["python"]);if(python.is_relative())python=(r.base/python).lexically_normal();
+    wchar_t exe[32768]={};GetModuleFileNameW(nullptr,exe,32768);
+    auto q=[](const std::wstring& x){return L"\""+x+L"\"";};
+    std::wstring cmd=q(python.wstring())+L" -I -u "+q((r.base/"updater.py").wstring())+L" aplicar --launcher "+q(sin_barra_l27(r.base))+L" --pid "+std::to_wstring(GetCurrentProcessId())+L" --relanzar "+q(exe);
+    STARTUPINFOW si{};si.cb=sizeof(si);PROCESS_INFORMATION pi{};
+    if(!CreateProcessW(python.c_str(),cmd.data(),nullptr,nullptr,FALSE,CREATE_NO_WINDOW|DETACHED_PROCESS,nullptr,r.base.c_str(),&si,&pi)){
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR,"Inazuma Eleven Recomp V.2.0.1",es?"No se pudo iniciar la instalación. La actualización quedó descargada; vuelve a abrir el lanzador.":"The installation could not be started. The update is downloaded; open the launcher again.",win);return false;}
+    CloseHandle(pi.hThread);CloseHandle(pi.hProcess);return true;
+}
 int jugar(const Rutas& r,SDL_Window* win) {
     std::error_code ec;
-    if(!fs::is_regular_file(r.runner,ec)||!fs::is_regular_file(r.config,ec)){mensaje(win,"The game executable or configuration is missing.",true);return -1;}
+    const bool sdk_l24=fs::is_regular_file(r.base/"sdk"/"sdk.json",ec);   // IE1-NTR L24: el juego se compila en este PC
+    if((!fs::is_regular_file(r.runner,ec)&&!sdk_l24)||!fs::is_regular_file(r.config,ec)){mensaje(win,"The game executable or configuration is missing.",true);return -1;}
     if(juego_abierto(r)){mensaje(win,"The game is already running.",true);return -1;}
+    if(sdk_l24&&!rom_helper(r,win,L"build")){log_arranque_l14(r,"build failed; see juego_l24.log");return -1;}
     {std::ofstream reset(r.base/"arranque_L14.log");reset<<"prepare start"<<std::endl;}
     if(!rom_helper(r,win,L"prepare")){log_arranque_l14(r,"prepare failed; see roms_l6.log");return -1;}
     log_arranque_l14(r,"prepare OK");
@@ -217,6 +306,7 @@ int jugar(const Rutas& r,SDL_Window* win) {
         log_arranque_l14(r,"Universal mod save profile: "+profile);
         mensaje(win,ui_es_l7()?"Los mods externos usan una partida independiente. Tu partida principal no se modifica. Al quitar los mods volveras a ella.":"External mods use a separate save. Your main save is unchanged. Disable the external mods to return to it.");
     }
+    if(profile.empty()&&!active["aviso"].empty())mensaje(win,active["aviso"].c_str());
     // V13 resources are always mapped onto /en/. Keep console language English so those slots are used.
     DWORD nl=GetEnvironmentVariableW(L"IE1_IDIOMA",nullptr,0);std::wstring oldlang(nl,L'\0');if(nl){DWORD k=GetEnvironmentVariableW(L"IE1_IDIOMA",oldlang.data(),nl);oldlang.resize(k<nl?k:0);}
     // NTR_CONFIG is supported by host.cpp. Preserve the child's inherited environment otherwise.
@@ -277,6 +367,7 @@ int jugar(const Rutas& r,SDL_Window* win) {
 bool rom_helper(const Rutas&,SDL_Window*,const std::wstring&){return false;}
 int rom_helper_l17(const Rutas&,SDL_Window*,const std::wstring&,const std::wstring&,const fs::path&,const std::function<void()>&){return 2;}
 bool juego_abierto(const Rutas&){return false;}
+bool actualizar_l27(const Rutas&,SDL_Window*){return false;}   // L27
 void importar_rom(const Rutas&,SDL_Window*,int){}
 void importar(const Rutas&,SDL_Window* win){mensaje(win,"Importacion disponible en Windows.",true);}
 int jugar(const Rutas&,SDL_Window* win){mensaje(win,"Esta compilacion es para Windows.",true);return -1;}
@@ -453,7 +544,7 @@ int main(int argc, char** argv) {
     fs::create_directories(rutas.datos, ec);
     rom_helper(rutas,nullptr,L"init");
 
-    SDL_Window* win = SDL_CreateWindow("Inazuma Eleven Recomp V.2.0", kAncho * 3, kAlto * 3, SDL_WINDOW_RESIZABLE);
+    SDL_Window* win = SDL_CreateWindow("Inazuma Eleven Recomp V.2.0.1", kAncho * 3, kAlto * 3, SDL_WINDOW_RESIZABLE);
     SDL_Renderer* ren = win ? SDL_CreateRenderer(win, nullptr) : nullptr;
     if (!ren) { SDL_Quit(); return 1; }
     SDL_SetRenderVSync(ren, 1);
@@ -461,6 +552,7 @@ int main(int argc, char** argv) {
     if (forzar_bienvenida || !abrir_rom_l17(rutas, rom)) {
         if (!bienvenida_l17(rutas, win, ren, rom)) { SDL_DestroyRenderer(ren); SDL_DestroyWindow(win); SDL_Quit(); return 0; }
     }
+    if(actualizar_l27(rutas,win)){SDL_DestroyRenderer(ren);SDL_DestroyWindow(win);SDL_Quit();return 0;}   // L27: version nueva instalandose
     L.iniciar(rom,rutas.base/"arte_local",true);
     L.exportar_arte_l17(rutas.base/"arte_local");   // L17: para el menu de pausa del juego
     if (SDL_Surface* ico = icono_rom(rom)) { SDL_SetWindowIcon(win, ico); SDL_DestroySurface(ico); }

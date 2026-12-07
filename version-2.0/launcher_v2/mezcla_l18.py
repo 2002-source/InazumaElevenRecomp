@@ -34,7 +34,7 @@ EVET = "data_iz/script/en/evet"
 PIEZA = re.compile(r"^(\d+)(?:\+([A-Za-z0-9_]+))?\.lz$")
 CONFIG = {"mod.txt", "trucos.txt", "fondo_entrenamiento.argb", "fondo_ficha.argb", "valor.cfg", "ojeo.cfg",
           "tiro.cfg", "talentos.cfg", "filtros.cfg", "colores.cfg", "capitan.cfg", "fichajes.cfg",
-          "exp_x2.cfg", "exp_x2.pac", "parches.txt"}
+          "exp_x2.cfg", "exp_x2.pac", "album.cfg", "parches.txt"}
 
 
 def _herr():

@@ -9,7 +9,7 @@ Progetti non ufficiali, creati da fan, per ricompilare Inazuma Eleven (Nintendo 
 | Versione | Stato | |
 |---|---|---|
 | [**1.0**](version-1.0/) | Port stabile (linea V13), Windows. | [README](version-1.0/README.md) |
-| [**2.0**](version-2.0/) | Codice sorgente del nuovo port basato su NTR-Recomp / NTR-Runtime. Versione di prova, non ancora pubblicata. | [README](version-2.0/README.it.md) |
+| [**2.0**](version-2.0/) | Codice sorgente del nuovo port basato su NTR-Recomp / NTR-Runtime. Versione di prova (la 2.0.1 è pubblicata come pre-release alfa). | [README](version-2.0/README.it.md) |
 
 ## Novità della 2.0
 

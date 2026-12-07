@@ -9,7 +9,7 @@ Projets non officiels, réalisés par des fans, de recompilation d'Inazuma Eleve
 | Version | État | |
 |---|---|---|
 | [**1.0**](version-1.0/) | Port stable (lignée V13), Windows. | [README](version-1.0/README.md) |
-| [**2.0**](version-2.0/) | Code source du nouveau port basé sur NTR-Recomp / NTR-Runtime. Version de test, pas encore publiée. | [README](version-2.0/README.fr.md) |
+| [**2.0**](version-2.0/) | Code source du nouveau port basé sur NTR-Recomp / NTR-Runtime. Version de test (la 2.0.1 est publiée en pré-version alpha). | [README](version-2.0/README.fr.md) |
 
 ## Nouveautés de la 2.0
 

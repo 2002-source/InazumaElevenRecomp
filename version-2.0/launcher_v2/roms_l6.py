@@ -171,6 +171,13 @@ def run(args):
                 if old.exists():old.rename(final)
                 raise
             if old.exists():shutil.rmtree(old)
+        # IE1-NTR L23: textos del ARM9 traducidos, generados desde esta ROM si faltan
+        if lang in PATCH_SHA:
+            try:
+                import textos_arm9
+                textos_arm9.asegurar(root,bd,args.source,lang,log=lambda s:print(s,flush=True))
+            except Exception as e:
+                print('[textos ARM9] no se pudieron generar ('+type(e).__name__+': '+str(e)+')',flush=True)
         if lang!='jp':
             k='data_iz/pic2d/menu/en/MMSlot.SPF_'
             if k in changes:atomic(root/'arte_local'/'slot_l6'/lang/'MMSlot.SPF_',changes[k])
@@ -198,6 +205,12 @@ def run(args):
         print('Active mods:',selected,'Locked:',locked,flush=True)
         if 'mecanicas_ie2' in selected:
             print('Generating IE2 resources',flush=True);roms_mod_l13.generate(root,bd,text)
+        # IE1-NTR L25: guiones de mods repartidos como cambios (sin datos del juego): se rehacen con tus ROM
+        try:
+            import guiones_paquete_l25
+            guiones_paquete_l25.materializar(root,bd,fsmap,blob,log=lambda s:print(s,flush=True))
+        except Exception as e:
+            print('[guiones] no se pudieron rehacer ('+type(e).__name__+': '+str(e)+')',flush=True)
         # IE1-NTR L20: Fichajes imposibles y Gerentes se generan aqui (Equipo Layton si esta la japonesa)
         try:
             import fichajes_l20
@@ -229,7 +242,7 @@ def run(args):
         else:active='imported' if p==imported else 'existing'
         atomic(root/'resultado_L10_mods.json',json.dumps({'activos':selected,'bloqueados_omitidos':locked,'ram':ram,'dll':'V13 L12 experimental','codigo_experimental':[m for m in selected if m in ('gerentes', 'colores_afinidad', 'mecanicas_ie2', 'ojeo_instantaneo', 'filtros_supertecnicas', 'valor_escenas', 'viaje_rapido', 'descargas_locales')],'datos':modreport,'textos':text,'voces':voice,'paquete':active},ensure_ascii=False,indent=2).encode())
         atomic(d/'mods_l11_activos.cfg',(''.join(m+'\n' for m in selected if m!='voces_jp' and not mods_l21.ID.fullmatch(m))).encode('ascii'))
-        atomic(d/'roms_l6_launch.cfg',('active='+active+'\ntextos='+text+'\nmods_ram_l10=0\nprofile='+profile+'\n').encode())
+        atomic(d/'roms_l6_launch.cfg',('active='+active+'\ntextos='+text+'\nmods_ram_l10=0\nprofile='+profile+'\naviso='+getattr(mods_l21,'AVISO_L22','').replace('\\n',' ')+'\n').encode())
     try:
         # prepare already validated its base; avoid a second full PAK allocation.
         if args.action!='prepare':p,bd=base()
@@ -241,7 +254,7 @@ def run(args):
 
 
 # IE1-NTR L7: compare with the actual V13 packages and prepare guarded static data writes.
-PATCH_SHA = {'es': '0393157ad3d4e12ce65096c657ff7018fba37857208cd7d42ee84232eb8f1acb', 'fr': '2d20f2f4ca167d3f87b6471b26775fdc1057e0512082416be190991c7bc3270f', 'de': '44035e51b68813576ec020f97eb83662107be8b6841c8be375390da45276fd29', 'it': '7d007aa3503b0f32f584062e701640d84bede8f2c2d09bc203eadcdb40f3eca0'}
+PATCH_SHA = {'es': '61b71bc5961dc6e3907836dbf283fce1530ba1c78325f1af9d5cd4e5e548285e', 'fr': '2d20f2f4ca167d3f87b6471b26775fdc1057e0512082416be190991c7bc3270f', 'de': '44035e51b68813576ec020f97eb83662107be8b6841c8be375390da45276fd29', 'it': '7d007aa3503b0f32f584062e701640d84bede8f2c2d09bc203eadcdb40f3eca0'}
 START, END = 0x020affb0, 0x020b4944
 
 def parse_ie1t(raw):
@@ -311,9 +324,13 @@ def preparar_l7(args):
             if art.is_file():atomic(root/'arte_local'/'slot_l6'/lang/'MMSlot.SPF_',art.read_bytes())
     if text!='en':
         src=root/'ajustes'/'arm9_l7'/text/'arm9_textos.bin'
-        if not src.is_file():raise ValueError('Missing original V13 ARM9 text patch: '+text+'. Run L7 installer with --v13 pointing to its idiomas folder.')
+        if not src.is_file():raise ValueError('Missing ARM9 text patch: '+text+'. Import that language ROM again from Load ROM to generate it.')
         raw=src.read_bytes()
-        if hashlib.sha256(raw).hexdigest()!=PATCH_SHA[text]:raise ValueError('V13 text patch SHA-256 mismatch')
+        # IE1-NTR L23: vale el del V13 o el generado en este PC (guarded_patch comprueba los textos ingleses)
+        try:
+            import textos_arm9; _gen=textos_arm9.huella_generada(root,text)
+        except Exception:_gen=None
+        if hashlib.sha256(raw).hexdigest() not in (PATCH_SHA[text],_gen):raise ValueError('ARM9 text patch SHA-256 mismatch')
         # Use NTR's own BLZ reader, not the packed ROM bytes as RAM.
         sys.path.insert(0,str(root.parent/'tools'))
         from ntr.rom import Rom
@@ -324,9 +341,16 @@ def preparar_l7(args):
     atomic(root/'resultado_L7_idiomas.json',json.dumps(report,ensure_ascii=False,indent=2).encode('utf-8'))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['init','import','prepare','import-ie2']);p.add_argument('--launcher',type=Path,required=True);p.add_argument('--pak',type=Path,required=True);p.add_argument('--lang',choices=CODES,default='en');p.add_argument('--source',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['init','import','prepare','import-ie2','build']);p.add_argument('--launcher',type=Path,required=True);p.add_argument('--pak',type=Path,required=True);p.add_argument('--lang',choices=CODES,default='en');p.add_argument('--source',type=Path);a=p.parse_args()
     try:
-        if a.action=='import-ie2':roms_mod_l13.import_rom(a.launcher.resolve(),a.pak.resolve(),a.lang,a.source)
+        if a.action=='build':
+            # IE1-NTR L24: compila el juego en este PC si hay SDK y falta el exe o el SDK es nuevo
+            import juego_l24
+            _r=a.launcher.resolve()
+            if not juego_l24.listo(_r):
+                _p=_r/'ajustes'/'roms_l6'/'ie1_eur.pak';_p=_p if _p.is_file() else a.pak.resolve()
+                juego_l24.asegurar(_r,bytes(unpack_pak(_p)),log=lambda s:print(s,flush=True))
+        elif a.action=='import-ie2':roms_mod_l13.import_rom(a.launcher.resolve(),a.pak.resolve(),a.lang,a.source)
         else:
             if a.action=='prepare':
                 print('Checking ARM9 and language resources',flush=True);preparar_l7(a)

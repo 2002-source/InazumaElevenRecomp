@@ -1,4 +1,4 @@
-# Inazuma Eleven Recomp V2.0
+# Inazuma Eleven Recomp V2.0.1
 
 [English](README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md)
 
@@ -7,6 +7,12 @@
 ## What's new in 2.0
 
 Version 2.0 **changes the game engine** compared with 1.0 (which used [ndsrecomp](https://github.com/RetroPortingToolKit/ndsrecomp)). It now runs on NTR-Recomp / NTR-Runtime, the engine of [**ie3ogre-nds-recomp**](https://github.com/matheus2x/ie3ogre-nds-recomp) by **matheus2x**, adapted for Inazuma Eleven. The **online mode was removed**; version 1.0 keeps it.
+
+## What's new in 2.0.1
+
+- Fixed the text shown when learning a special move, in all languages.
+- Launcher: loading screens with a progress bar, and automatic update check (it asks before installing; set `auto=0` in `ajustes/actualizaciones.cfg` to turn it off).
+- The game is compiled on your PC from your own ROM; the package contains no game data.
 
 ## Requirements
 
@@ -38,4 +44,4 @@ GPL-3.0-or-later (includes melonDS); IE3 engine under MIT. See licenses/. Test b
 - [**ie3ogre-nds-recomp**](https://github.com/matheus2x/ie3ogre-nds-recomp) by **matheus2x** - the engine this version is based on (NTR-Recomp / NTR-Runtime), MIT licensed. Thank you for the project and the engine.
 - [**melonDS**](https://github.com/melonDS-emu/melonDS) - 3D renderer foundations (GPL-3.0-or-later).
 
-_2026-12-01_
+_2026-12-07_

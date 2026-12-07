@@ -145,6 +145,18 @@ void arm7_card_init(const std::string& save_path) {
     } else {
         g_save_path = fs_path(save_path);
     }
+    // IE1 expansion diagnostic E10: persist only to a separate test copy.
+    if (std::getenv("IE1_EXPANSION_PROBE")) {   // L26: solo en la prueba de expansion
+    auto original=g_save_path;
+    g_save_path += ".expansion-prueba.sav";
+    std::error_code probe_ec;
+    if (!std::filesystem::exists(g_save_path,probe_ec) && std::filesystem::is_regular_file(original,probe_ec)) {
+        std::filesystem::copy_file(original,g_save_path,probe_ec);
+        if(probe_ec){NTR_LOG("[expansion-probe] could not copy save; boot cancelled\n");std::abort();}
+    }
+    if(probe_ec || !std::filesystem::is_regular_file(g_save_path,probe_ec) || std::filesystem::file_size(g_save_path,probe_ec)!=kSaveSize || probe_ec){NTR_LOG("[expansion-probe] missing or invalid test save; boot cancelled\n");std::abort();}
+    NTR_LOG("[expansion-probe] isolated save: %s\n",utf8_string(g_save_path).c_str());
+    }
     std::string shown = utf8_string(g_save_path);
     std::ifstream in(g_save_path, std::ios::binary);
     if (in) {

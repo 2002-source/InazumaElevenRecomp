@@ -1,12 +1,11 @@
 """IE1-NTR L10: V13 NitroFS composition isolated from guest code and saves."""
 import hashlib, os, pathlib, subprocess, tempfile, json, struct
 import mods_l21
-DATA={'fichajes_imposibles','gerentes','colores_afinidad','entrenamiento_libre','mecanicas_ie2','ojeo_instantaneo','filtros_supertecnicas','valor_escenas','viaje_rapido','descargas_locales'}
+DATA={'fichajes_imposibles','gerentes','colores_afinidad','entrenamiento_libre','mecanicas_ie2','ojeo_instantaneo','filtros_supertecnicas','valor_escenas','viaje_rapido','descargas_locales','truco_cuadernos_prueba'}
 RAM={'pasion_amistad_max': (1,[(0x020caba0,999999),(0x020caba4,999999)]),
-     'truco_cuadernos_talentos': (2,[(0x120cab1a,0x6363)]),
-     'truco_cuadernos_prueba': (4,[(0xE2000100,0x10),(0x33A0C063,0x37C0C001),(0x37D00001,0x3A01D9A8),(0x520767B0,0x37D00001),(0x020767B0,0xEAFE2652),(0xD2000000,0)])}
+     'truco_cuadernos_talentos': (2,[(0x120cab1a,0x6363)])}
 
-AR_SHA={'gerentes': 'ee08e760a3f8ece408ebc18a88475ce673e4f375424b7982feb2849d8def43a2', 'descargas_locales': 'a7630811b7172fe79b1110e04cb415c60e86f5e104e011a9aec74be83bc503ee'}
+AR_SHA={'truco_cuadernos_prueba': '9a97840142da50e4317d5de2b093058f6efd8c56cd0fa55c1f72c253fcc4cbf4', 'gerentes': 'ee08e760a3f8ece408ebc18a88475ce673e4f375424b7982feb2849d8def43a2', 'descargas_locales': 'a7630811b7172fe79b1110e04cb415c60e86f5e104e011a9aec74be83bc503ee'}
 
 def active(root,jp_ready,lang="en"):
     mods=root/'ajustes/mods'; cfg=mods/'mods.cfg'; enabled=[]; locked=[]; flags=0
@@ -18,6 +17,8 @@ def active(root,jp_ready,lang="en"):
             import roms_mod_l13
             if not roms_mod_l13.ready(root,lang):locked.append(l);continue
         if mods_l21.ID.fullmatch(l):
+            if not (mods/l).is_dir():
+                print('AVISO: el mod activo "'+l+'" ya no esta instalado: se ignora.',flush=True);continue
             mods_l21.manifest(mods,l)  # full dependency validation after selection
             enabled.append(l);continue
         if l not in DATA and l not in RAM:locked.append(l);continue
@@ -34,7 +35,7 @@ def active(root,jp_ready,lang="en"):
             flags|=mask
         enabled.append(l)
     for m in enabled:
-        if m in ('gerentes','descargas_locales'):
+        if m in ('gerentes','descargas_locales','truco_cuadernos_prueba'):
             raw=(mods/m/'trucos.txt').read_bytes().replace(b'\r\n',b'\n')
             if hashlib.sha256(raw).hexdigest()!=AR_SHA[m]:raise ValueError('Unverified code mod: '+m)
     mods_l21.selected_external(root,enabled,lang)

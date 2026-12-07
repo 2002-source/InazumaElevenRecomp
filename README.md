@@ -9,7 +9,7 @@ Unofficial fan-made recompilation projects of Inazuma Eleven (Nintendo DS). They
 | Version | Status | |
 |---|---|---|
 | [**1.0**](version-1.0/) | Stable port (V13 line), Windows. | [README](version-1.0/README.md) |
-| [**2.0**](version-2.0/) | Source code of the new port built on NTR-Recomp / NTR-Runtime. Test version, not yet released. | [README](version-2.0/README.md) |
+| [**2.0**](version-2.0/) | Source code of the new port built on NTR-Recomp / NTR-Runtime. Test version (2.0.1 published as an alpha pre-release). | [README](version-2.0/README.md) |
 
 ## What's new in 2.0
 

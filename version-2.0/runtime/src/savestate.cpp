@@ -95,6 +95,8 @@ std::filesystem::path slot_path_antiguo(int slot);  // IE1-NTR L17D: the origina
 // IE1-NTR L17D: the files are ie1_eur-slotN.state. A slot that exists only under the old name
 // (ie1_eur-slotN.state) is copied once to the new one; the old file stays where it is.
 std::filesystem::path slot_path(int slot) {
+    // IE1 expansion diagnostic E10
+    return slot_path_antiguo(slot).parent_path() / ("ie1-expansion-prueba-slot" + std::to_string(slot) + ".state");
     std::filesystem::path legacy = slot_path_antiguo(slot);
     std::filesystem::path fresh = legacy.parent_path() / ("ie1_eur-slot" + std::to_string(slot) + ".state");
     std::error_code ec;

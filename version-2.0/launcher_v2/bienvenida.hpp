@@ -196,23 +196,23 @@ struct Lienzo {
 // ----------------------------------------------------------------- textos --
 struct Textos { const char *titulo, *version, *cuerpo, *requisito, *cargar, *salir, *cargando, *pie, *listo; };
 inline const Textos& textos(const std::string& idioma) {
-    static const Textos es{"Inazuma Eleven Recomp", "Versión 2.0  ·  Port para PC",
+    static const Textos es{"Inazuma Eleven Recomp", "Versión 2.0.1  ·  Port para PC",
         "Para empezar, carga tu ROM de Inazuma Eleven. El juego no viene incluido: los gráficos, los textos y los sonidos se leen de tu propia copia.",
         "ROM europea en inglés  ·  código YEEP", "Cargar ROM", "Salir", "Comprobando y preparando tu ROM…",
         "Usa un volcado de tu propio cartucho. Los demás idiomas y la ROM japonesa se añaden después, desde Opciones.", "ROM cargada"};
-    static const Textos en{"Inazuma Eleven Recomp", "Version 2.0  ·  PC port",
+    static const Textos en{"Inazuma Eleven Recomp", "Version 2.0.1  ·  PC port",
         "To get started, load your Inazuma Eleven ROM. The game is not included: graphics, text and sound are read from your own copy.",
         "European English ROM  ·  code YEEP", "Load ROM", "Quit", "Checking and preparing your ROM…",
         "Use a dump of your own cartridge. Other languages and the Japanese ROM can be added later, from Options.", "ROM loaded"};
-    static const Textos fr{"Inazuma Eleven Recomp", "Version 2.0  ·  Portage PC",
+    static const Textos fr{"Inazuma Eleven Recomp", "Version 2.0.1  ·  Portage PC",
         "Pour commencer, charge ta ROM d’Inazuma Eleven. Le jeu n’est pas inclus : les graphismes, les textes et les sons sont lus depuis ta propre copie.",
         "ROM européenne anglaise  ·  code YEEP", "Charger la ROM", "Quitter", "Vérification et préparation de ta ROM…",
         "Utilise une copie de ta propre cartouche. Les autres langues et la ROM japonaise s’ajoutent ensuite, depuis Options.", "ROM chargée"};
-    static const Textos de{"Inazuma Eleven Recomp", "Version 2.0  ·  PC-Portierung",
+    static const Textos de{"Inazuma Eleven Recomp", "Version 2.0.1  ·  PC-Portierung",
         "Lade zuerst deine Inazuma-Eleven-ROM. Das Spiel ist nicht enthalten: Grafik, Texte und Ton werden aus deiner eigenen Kopie gelesen.",
         "Europäische englische ROM  ·  Code YEEP", "ROM laden", "Beenden", "ROM wird geprüft und vorbereitet…",
         "Verwende ein Abbild deines eigenen Moduls. Weitere Sprachen und die japanische ROM kannst du später unter Optionen hinzufügen.", "ROM geladen"};
-    static const Textos it{"Inazuma Eleven Recomp", "Versione 2.0  ·  Port per PC",
+    static const Textos it{"Inazuma Eleven Recomp", "Versione 2.0.1  ·  Port per PC",
         "Per iniziare, carica la tua ROM di Inazuma Eleven. Il gioco non è incluso: grafica, testi e suoni vengono letti dalla tua copia.",
         "ROM europea in inglese  ·  codice YEEP", "Carica ROM", "Esci", "Controllo e preparazione della ROM…",
         "Usa una copia della tua cartuccia. Le altre lingue e la ROM giapponese si aggiungono dopo, da Opzioni.", "ROM caricata"};

@@ -462,7 +462,7 @@ bool valid(size_t i){return live[i].present&&owner(sites[i])&&ntr::rd32(sites[i]
 bool scratch(uint32_t a,uint32_t n){if(!mask||!n)return false;
     const uint64_t z=uint64_t(a)+n;
     auto in=[&](uint32_t x,uint32_t y){return a>=x&&z<=y;};
-    return ((mask&1)&&in(0x023FA800u,0x023FA8A0u))||((mask&2)&&in(0x023FCD80u,0x023FCD94u))||
+    return ((mask&1)&&(in(0x023FA800u,0x023FA8A0u)||in(0x023FCE00u,0x023FCE84u)||in(0x023FB400u,0x023FBC00u)))||((mask&2)&&in(0x023FCD80u,0x023FCD94u))||
       ((mask&4)&&(in(0x023FA200u,0x023FA28Cu)||in(0x023FA400u,0x023FA450u)||in(0x023FA600u,0x023FA634u)||in(0x023FB0E0u,0x023FB0F0u)||in(0x023FCD00u,0x023FCD44u)||in(0x023FE000u,0x023FF300u)))||
       ((mask&8)&&(in(0x023FCC00u,0x023FCC20u)||in(0x023FCC40u,0x023FCC7Cu)))||
       ((mask&16)&&in(0x023FC000u,0x023FCA0Cu))||((mask&32)&&(in(0x023FA300u,0x023FA3D4u)||in(0x023FD000u,0x023FD808u)));}
@@ -489,7 +489,7 @@ bool check(int ov,uint32_t a,uint32_t original){if(!mask)return false;for(size_t
 namespace {
 bool executable_scratch(uint32_t a){if(a&3||!scratch(a,4))return false;
     // Exact executable windows; table and literal areas are not entry points except reached by original branch.
-    bool ok=((mask&1)&&a>=0x023FA800u&&a<0x023FA880u)||((mask&2)&&a>=0x023FCD80u&&a<0x023FCD94u)||
+    bool ok=((mask&1)&&((a>=0x023FA800u&&a<0x023FA880u)||(a>=0x023FCE00u&&a<0x023FCE60u)||(a>=0x023FB400u&&a<0x023FB540u)||(a>=0x023FBA00u&&a<0x023FBAE0u)||(a>=0x023FBB00u&&a<0x023FBBC0u)))||((mask&2)&&a>=0x023FCD80u&&a<0x023FCD94u)||
     ((mask&4)&&((a>=0x023FA200u&&a<0x023FA280u)||(a>=0x023FA600u&&a<0x023FA634u)||(a>=0x023FCD00u&&a<0x023FCD18u)))||
     ((mask&8)&&((a>=0x023FCC00u&&a<0x023FCC20u)||(a>=0x023FCC40u&&a<0x023FCC7Cu)))||
     ((mask&16)&&((a>=0x023FC800u&&a<0x023FC8E0u)||(a>=0x023FC900u&&a<0x023FC94Cu)))||
@@ -497,7 +497,40 @@ bool executable_scratch(uint32_t a){if(a&3||!scratch(a,4))return false;
     return ok&&initialized[a-base]&&initialized[a-base+1]&&initialized[a-base+2]&&initialized[a-base+3];
 }
 }
+// IE1_ALBUM_3L begin: exact native equivalent of the six existing filter stubs.
+// Other L12 code, different stub bytes and pending scheduler polls use the interpreter.
+static uint32_t rapido_album_3l(Cpu& c,uint32_t pc,const uint32_t* local,size_t n,int ov){
+    if(ov!=0 || !(mask&1u) || c.budget<2 || !local || !n)return 0;
+    unsigned i;
+    switch(pc){case 0x02114444u:i=0;break;case 0x021145ACu:i=1;break;
+    case 0x021146FCu:i=2;break;case 0x0211494Cu:i=3;break;
+    case 0x02114B28u:i=4;break;case 0x02114CC0u:i=5;break;default:return 0;}
+    const uint32_t next=pc+12u;
+    if(!std::binary_search(local,local+n,next))return 0;
+    static constexpr uint32_t jumps[]={0xEA0B9BEDu,0xEA0B9B9Bu,0xEA0B9B4Fu,0xEA0B9AC3u,0xEA0B9A54u,0xEA0B99F6u};
+    static constexpr uint32_t original[]={0xE92D4006u,0xE1A01005u,0xEB00002Cu,0xE8BD4006u,0xE3100002u,0x03A00001u,0x13A00000u,0xEAF4640Bu,0xE92D4006u,0xE1A01005u,0xEB000024u,0xE8BD4006u,0xE3100002u,0x03A00001u,0x13A00000u,0xEAF4645Du,0xE92D4006u,0xE1A01004u,0xEB00001Cu,0xE8BD4006u,0xE3100002u,0x03A00001u,0x13A00000u,0xEAF464A9u,0xE92D4006u,0xE1A01004u,0xEB000014u,0xE8BD4006u,0xE3100002u,0x03A00001u,0x13A00000u,0xEAF46535u,0xE92D4006u,0xE1A01004u,0xEB00000Cu,0xE8BD4006u,0xE3100002u,0x03A00001u,0x13A00000u,0xEAF465A4u,0xE92D4006u,0xE1A01004u,0xEB000004u,0xE8BD4006u,0xE3100002u,0x03A00001u,0x13A00000u,0xEAF46602u,0xE59F2068u,0xE5922000u,0xE3520000u,0x012FFF1Eu,0xE1D112BAu,0xE3510A02u,0x2A000005u,0xE59F2050u,0xE7D221A1u,0xE2011007u,0xE1A02132u,0xE3120001u,0x112FFF1Eu,0xE3C00002u,0xE59F1038u,0xE5912000u,0xE2822001u,0xE5812000u,0xE12FFF1Eu,0xE59FC028u,0xE59C4000u,0xE2844001u,0xE58C4000u,0xE59F001Cu,0xE3A01009u,0xE59FC018u,0xE12FFF3Cu,0xE8BD8070u,0x023FB5C0u,0x023FB600u,0x023FB5C8u,0x023FB5CCu,0x020C5E40u,0x0203B33Cu};
+    static const auto valid_bytes=[](){std::array<uint8_t,sizeof original> a{};a.fill(1);return a;}();
+    constexpr auto off=0x023FB400u-base;
+    if(read_code(pc)!=jumps[i] || std::memcmp(buf.data()+off,original,sizeof original) ||
+       std::memcmp(initialized.data()+off,valid_bytes.data(),sizeof original))return 0;
+    const uint32_t row=c.r[i<2?5:4],sp=c.r[13];
+    if(row<0x02000000u||row>0x023f9fffu-0x2bu||(row&1u)||sp<0x0200000cu||sp>0x023FA000u||(sp&3u))return 0;
+    // Preserve even the three words pushed by the ARM stub, plus condition flags and budget.
+    wr32(sp-12u,c.r[1]);wr32(sp-8u,c.r[2]);wr32(sp-4u,c.r[14]);
+    const uint32_t flag=read(0x023FB5C0u,4);
+    c.c=1;c.v=0;
+    if(flag){
+        const uint32_t id=rd16(row+0x2au);c.c=id>=8192u;
+        if(id>=8192u || !(read(0x023FB600u+(id>>3),1)&(1u<<(id&7u)))){
+            c.r[0]&=~2u;write(0x023FB5C8u,read(0x023FB5C8u,4)+1u,4);
+        }
+    }
+    set_nz(c,c.r[0]&2u);c.r[0]=c.z?1u:0u;c.budget-=2;
+    return next;
+}
+// IE1_ALBUM_3L end
 uint32_t run(Cpu& c,uint32_t pc,uint32_t ret,const uint32_t* local,size_t n,int ov){
+    if(const uint32_t next=rapido_album_3l(c,pc,local,n,ov))return next;
     Interp it{c};it.mod=true;it.pc=pc;
     // BL to uncompiled internal entry in CWF is explicitly allowed only in ov14.
     uint32_t nested_ret[32]{};size_t depth=0;
