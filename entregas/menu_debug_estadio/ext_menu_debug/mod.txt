@@ -1,0 +1,15 @@
+nombre=Menú debug (tecla N)
+nombre_en=Debug menu (N key)
+nombre_fr=Menu debug (touche N)
+nombre_de=Debug-Menü (Taste N)
+nombre_it=Menu debug (tasto N)
+descripcion=Para probar mods. En el campo, pulsa N: ficha a cualquier jugador a nivel 99 o juega una pachanga o un partido contra cualquier equipo, buscando por nombre o ID. Salen también los jugadores y equipos de los mods activos.
+descripcion_en=For testing mods. In the field, press N: recruit any player at level 99, or play a pick-up game or a match against any team, searching by name or ID. Players and teams from active mods are listed too.
+descripcion_fr=Pour tester des mods. Sur le terrain, appuie sur N : recrute n'importe quel joueur au niveau 99, ou joue un petit match ou un match contre n'importe quelle équipe, par nom ou ID. Les mods actifs sont inclus.
+descripcion_de=Zum Testen von Mods. Drücke draußen N: Hol jeden Spieler auf Level 99 ins Team oder spiele ein Straßenspiel oder Match gegen jedes Team, Suche nach Name oder ID. Aktive Mods sind dabei.
+descripcion_it=Per provare i mod. Sul campo premi N: ingaggia qualsiasi giocatore al livello 99 o gioca una partitella o una partita contro qualsiasi squadra, cercando per nome o ID. Sono inclusi i mod attivi.
+desbloqueo=Siempre activo.
+desbloqueo_en=Always on.
+desbloqueo_fr=Toujours actif.
+desbloqueo_de=Immer aktiv.
+desbloqueo_it=Sempre attivo.
